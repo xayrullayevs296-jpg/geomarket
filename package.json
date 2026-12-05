@@ -1,0 +1,16 @@
+{
+  "name": "geomarket-uz",
+  "version": "1.0.0",
+  "description": "Lightweight Geodesy & Geology equipment store with Admin Panel, ready for Render.com",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "pg": "^8.13.1"
+  }
+}

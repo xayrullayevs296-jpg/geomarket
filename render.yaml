@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: geomarket-uz
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ADMIN_USER
+        value: admin
+      - key: ADMIN_PASS
+        value: GeoAdmin2026!
+      - key: DATABASE_URL
+        fromDatabase:
+          name: geomarket-db
+          property: connectionString
+
+databases:
+  - name: geomarket-db
+    plan: free
