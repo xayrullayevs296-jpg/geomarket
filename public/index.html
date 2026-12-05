@@ -3,274 +3,319 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GeoMarket.uz — Geodezik va O'lchov Uskunalari Do'koni</title>
+  <title>GEOMARKET.UZ | APEKS GNSS · Geodezik va O'lchov Uskunalari</title>
   <meta name="description" content="APEKS GNSS RTK, taxeometrlar, 3D SLAM skanerlar, optik nivelirlar, eholotlar va geodezik aksessuarlar rasmiy do'koni." />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <!-- Navbar -->
+  <!-- Fixed Black Header (APEKS Style) -->
   <header class="site-nav">
     <div class="container nav-inner">
       <a href="#top" class="brand">
-        <span class="brand-mark">GM</span>
-        <span>
-          <span id="nav-brand" class="brand-title">GEOMARKET.UZ</span>
-          <span id="nav-tagline" class="brand-sub">Geodezik va o'lchov uskunalari</span>
-        </span>
+        <div>
+          <div class="brand-logo-text">
+            <span class="brand-logo-accent">GEO</span><span class="brand-logo-white">MARKET</span>
+          </div>
+          <span id="nav-tagline" class="brand-sub">APEKS GNSS • Geodeziya uskunalari</span>
+        </div>
       </a>
+
       <nav class="nav-links">
-        <a href="#sectors" data-i18n="navSectors">Bo'limlar</a>
-        <a href="#catalog" data-i18n="navCatalog">Katalog</a>
-        <a href="#services" data-i18n="navServices">Servis 24/7</a>
-        <a href="#order" data-i18n="navOrder">Aloqa</a>
+        <a href="#catalog" class="active" data-i18n="navProducts">Mahsulotlar</a>
+        <a href="#industries" data-i18n="navIndustries">Loyihalar</a>
+        <a href="#about" data-i18n="navAbout">Biz haqimizda</a>
+        <a href="#news" data-i18n="navNews">Texnologiyalar</a>
+        <a href="#order" data-i18n="navContact">Aloqa</a>
       </nav>
+
       <div class="nav-actions">
         <div class="lang-switch" aria-label="Til tanlash">
           <button type="button" class="lang-btn active" data-lang="uz">O'Z</button>
           <button type="button" class="lang-btn" data-lang="ru">RU</button>
         </div>
-        <a id="nav-phone" href="tel:+998949731229" class="nav-phone">+998 94 973-12-29</a>
-        <a href="#order" class="btn btn-amber btn-sm">
-          <span data-i18n="cartBtn">Savat</span> <span id="cart-count" class="badge-count">0</span>
+        <a href="#order" class="nav-inquiry-btn">
+          <span data-i18n="navInquiry">SO'ROV</span>
+          <span id="cart-count" class="badge-count">0</span>
         </a>
       </div>
     </div>
   </header>
 
-  <!-- Hero -->
-  <section id="top" class="hero">
-    <div class="container hero-grid">
-      <div>
-        <div class="hero-pill">
-          <span class="hero-dot"></span>
-          <span id="hero-badge">GEOMARKET.UZ • RASMIY KATALOG &amp; 24/7 SERVIS</span>
-        </div>
-        <h1 id="hero-title">Zamonaviy, yuqori aniqlikdagi geodezik va o'lchov uskunalari</h1>
-        <p id="hero-subtitle">
-          APEKS GNSS RTK tizimlari, Android taxeometrlar, Ascan X1 3D SLAM skanerlar, optik nivelirlar, eholotlar va Leica/Topcon aksessuarlari eng qulay shartlarda.
-        </p>
-        <div class="hero-cta">
-          <a href="#catalog" class="btn btn-amber" data-i18n="heroCtaCatalog">Katalogni ko'rish →</a>
-          <a id="hero-bot-link" href="https://t.me/geomarketuz_bot" target="_blank" rel="noopener" class="btn btn-dark-outline" data-i18n="heroCtaBot">Telegram bot (@geomarketuz_bot)</a>
-        </div>
-        <div class="hero-stats">
-          <div>
-            <div class="stat-val">1408 ch</div>
-            <div class="stat-lbl" data-i18n="stat1Lbl">Full GNSS RTK kanallari</div>
-          </div>
-          <div>
-            <div id="stat-products" class="stat-val amber">28+</div>
-            <div class="stat-lbl" data-i18n="stat2Lbl">Katalogdagi modellar</div>
-          </div>
-          <div>
-            <div class="stat-val cyan">24/7</div>
-            <div class="stat-lbl" data-i18n="stat3Lbl">Mutaxassis maslahati</div>
-          </div>
-        </div>
-      </div>
+  <!-- Floating Right-Edge Contact Dock -->
+  <aside class="floating-dock" aria-label="Tezkor aloqa">
+    <a id="dock-phone" href="tel:+998949731229" class="dock-item" title="Telefon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    </a>
+    <a id="dock-tg" href="https://t.me/Salohiddingeo1" target="_blank" rel="noopener" class="dock-item" title="Telegram @Salohiddingeo1">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+    </a>
+    <a id="dock-bot" href="https://t.me/geomarketuz_bot" target="_blank" rel="noopener" class="dock-item" title="@geomarketuz_bot">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg>
+    </a>
+    <a href="#order" class="dock-item" title="So'rov qoldirish">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+    </a>
+  </aside>
 
-      <div class="hero-visual">
-        <div class="hero-photo-wrap">
-          <img src="/images/bot/gnss_apeks_ap80_banner.jpg" alt="APEKS AP80 Pro GNSS RTK" />
-          <div class="hero-photo-scrim"></div>
-          <div class="hero-hud-top">
-            <span class="hud-badge live">● APEKS GNSS • LASER + AR + 3D</span>
-            <span class="hud-badge">IMU 120°</span>
-          </div>
-          <div class="hero-hud-bottom">
-            <div>
-              <div class="hero-hud-title" data-i18n="heroCardTitle">APEKS &amp; Leica rasmiy assortimenti</div>
-              <div class="hero-hud-sub" data-i18n="heroCardSub">GNSS RTK • Taxeometrlar • 3D SLAM • Aksessuarlar</div>
-            </div>
-            <a href="#catalog" class="btn btn-amber btn-sm" data-i18n="heroCardBtn">Modellar →</a>
-          </div>
-        </div>
-      </div>
+  <button id="back-top" class="back-top-btn" aria-label="Yuqoriga">↑</button>
+
+  <!-- Section 1: Hero Banner Slider (APEKS Style) -->
+  <section id="top" class="hero-slider">
+    <div id="hero-slides" class="container"></div>
+    <div class="hero-controls">
+      <button id="hero-prev" type="button" class="hero-arrow" aria-label="Oldingi">←</button>
+      <div id="hero-dots" class="hero-dots"></div>
+      <button id="hero-next" type="button" class="hero-arrow" aria-label="Keyingi">→</button>
     </div>
   </section>
 
-  <!-- Brands Strip -->
-  <section class="brands-bar">
-    <div class="container brands-list">
-      <span>APEKS GNSS</span>
-      <span>LEICA PRISMS</span>
-      <span>TOPCON</span>
-      <span>ASCAN SLAM 3D</span>
-      <span>BATHS GIDROGRAFIYA</span>
-      <span>APEKSURV CAD</span>
-    </div>
-  </section>
-
-  <!-- Sectors Quick Filter -->
-  <section id="sectors" class="sectors-band">
+  <!-- Section 2: Product Display (White bg + Underlined Category Tabs) -->
+  <section id="catalog" class="section-white">
     <div class="container">
-      <div class="sectors-grid">
-        <button type="button" class="sector-card" data-sector-cat="GNSS uskunalari">
-          <div class="sector-tag">01 / GNSS RTK</div>
-          <h3 data-i18n="sec1Title">GNSS RTK Tizimlari</h3>
-          <p data-i18n="sec1Desc">MAX5 + AP40, AP80 Pro, AP60 Vision, AP20AR, AP10 →</p>
-        </button>
-        <button type="button" class="sector-card" data-sector-cat="Taxeometrlar">
-          <div class="sector-tag">02 / OPTIKA</div>
-          <h3 data-i18n="sec2Title">Taxeometr va Nivelirlar</h3>
-          <p data-i18n="sec2Desc">APEKS AM02, AM02i Android va APL32 optik nivelir →</p>
-        </button>
-        <button type="button" class="sector-card" data-sector-cat="3D skanerlar">
-          <div class="sector-tag">03 / 3D &amp; GIDRO</div>
-          <h3 data-i18n="sec3Title">3D Skaner va Eholotlar</h3>
-          <p data-i18n="sec3Desc">Ascan X1 SLAM 3D skaner va BathS-3 eholot kemasi →</p>
-        </button>
-        <button type="button" class="sector-card" data-sector-cat="Geodezik aksessuarlar">
-          <div class="sector-tag">04 / AKSESSUARLAR</div>
-          <h3 data-i18n="sec4Title">Shtativ, Vexa va Prizmalar</h3>
-          <p data-i18n="sec4Desc">AT60W, AT40L, Karbon vexa, Treger, Leica &amp; Topcon →</p>
-        </button>
+      <div class="section-title-center">
+        <h1 data-i18n-html="prodDisplayTitle">MAHSULOTLAR <span>KATALOGI</span></h1>
+        <p data-i18n="prodDisplaySub">Innovatsion geodezik va o'lchov uskunalarining O'zbekistondagi ishonchli yetkazib beruvchisi</p>
       </div>
-    </div>
-  </section>
 
-  <!-- Catalog -->
-  <section id="catalog" class="section">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow" data-i18n="catEyebrow">Uskunalar katalogi</div>
-          <h2 data-i18n="catHeading">Geomarket.uz — Barcha geodezik priborlar</h2>
+      <div class="tabs-bar">
+        <div id="category-tabs" class="underline-tabs"></div>
+        <div class="catalog-tools">
+          <div id="catalog-count" style="font-size:13px; color:#666666;">Yuklanmoqda...</div>
+          <input id="search-input" class="search-input" type="search" placeholder="Model, brend yoki toifa bo'yicha qidirish..." />
         </div>
-        <div id="catalog-count" style="font-size:13px; color:#64748b;">Yuklanmoqda...</div>
-      </div>
-
-      <div class="filter-bar">
-        <div id="category-chips" class="chips"></div>
-        <input id="search-input" class="search-input" type="search" placeholder="Model, brend yoki toifa bo'yicha qidirish..." />
       </div>
 
       <div id="products-grid" class="products-grid"></div>
     </div>
   </section>
 
-  <!-- Services -->
-  <section id="services" class="services-band">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow" data-i18n="srvEyebrow">Rasmiy qo'llab-quvvatlash</div>
-          <h2 data-i18n="srvHeading">Nega mutaxassislar Geomarket.uz ni tanlaydi?</h2>
+  <!-- Section 3: About Company & 2x2 Counters (Ice Blue bg #f5fcff) -->
+  <section id="about" class="section-ice">
+    <div class="container about-grid">
+      <div>
+        <h2 class="about-title" data-i18n-html="aboutHeading">GEOMARKET.UZ — <span>APEKS GNSS</span> RASMIY HAMKORI</h2>
+        <p class="about-copy" data-i18n="aboutCopy">
+          Biz O'zbekistondagi geodeziya, kadastr, qurilish va kon-qidiruv mutaxassislariga eng zamonaviy GNSS RTK tizimlari, Android taxeometrlar, 3D SLAM lazer skanerlar va ApekSurv CAD dasturiy yechimlarini yetkazib beramiz. Har bir pribor to'liq tekshiruv, o'qitish va rasmiy kafolat bilan topshiriladi.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:12px;">
+          <a href="#order" class="btn-pill btn-pill-primary" data-i18n="aboutBtn">Hamkorlik boshlash</a>
+          <a href="https://t.me/geomarketuz_bot" target="_blank" rel="noopener" class="btn-pill btn-pill-outline">@geomarketuz_bot</a>
         </div>
       </div>
-      <div class="services-grid">
-        <div class="service-box">
-          <div class="service-num">01 / APEKSURV &amp; CAD</div>
-          <h3 data-i18n="srv1Title">AutoCAD DXF/DWG qo'llab-quvvatlash</h3>
-          <p data-i18n="srv1Desc">Barcha GNSS va taxeometrlar to'g'ridan-to'g'ri CAD chizmalar bilan cheksiz litsenziyada ishlaydi.</p>
+
+      <div class="counters-grid">
+        <div class="counter-box">
+          <div class="counter-num">98%</div>
+          <div class="counter-label" data-i18n="cnt1">Mijozlar mamnuniyati</div>
         </div>
-        <div class="service-box">
-          <div class="service-num">02 / 24/7 KONSULTATSIYA</div>
-          <h3 data-i18n="srv2Title">Doimiy texnik yordam</h3>
-          <p data-i18n="srv2Desc">Mas'ul mutaxassisimiz @Salohiddingeo1 har qanday savol va sozlashda 24/7 yordam beradi.</p>
+        <div class="counter-box">
+          <div class="counter-num">2 yil</div>
+          <div class="counter-label" data-i18n="cnt2">Rasmiy servis kafolati</div>
         </div>
-        <div class="service-box">
-          <div class="service-num">03 / KAFOLAT &amp; SERVIS</div>
-          <h3 data-i18n="srv3Title">Kalibrlash va ehtiyot qismlar</h3>
-          <p data-i18n="srv3Desc">Barcha priborlar tekshiruvdan o'tgan, original aksessuar va batareyalar bilan yetkaziladi.</p>
+        <div class="counter-box">
+          <div class="counter-num">60+</div>
+          <div class="counter-label" data-i18n="cnt3">Davlatlarda APEKS tajribasi</div>
         </div>
-        <div class="service-box">
-          <div class="service-num">04 / SHARTNOMA &amp; YETKAZISH</div>
-          <h3 data-i18n="srv4Title">Tezkor yetkazib berish</h3>
-          <p data-i18n="srv4Desc">O'zbekistonning barcha viloyatlariga shartnoma asosida va naqd to'lovda yetkazamiz.</p>
+        <div class="counter-box">
+          <div id="stat-products" class="counter-num">28+</div>
+          <div class="counter-label" data-i18n="cnt4">Katalogdagi priborlar</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Lead / Order Form -->
-  <section id="order" class="lead-section">
-    <div class="container lead-grid">
-      <div>
-        <div class="eyebrow" style="color:#f59e0b" data-i18n="orderEyebrow">Buyurtma berish / Bog'lanish</div>
-        <h2 style="font-size:30px; margin:6px 0 12px;" data-i18n="orderHeading">Narx bilish va buyurtma berish uchun aloqaga chiqing</h2>
-        <p style="color:#94a3b8; font-size:14px; margin-bottom:20px;" data-i18n="orderDesc">
-          Kerakli uskunalarni savatga qo'shing yoki telefon raqamingizni qoldiring — mutaxassisimiz 24/7 aloqada.
-        </p>
-        <div style="display:grid; gap:10px; font-size:13px; color:#cbd5e1;">
-          <div><strong data-i18n="lblPhone">Telefon:</strong> <a id="contact-phone-link" href="tel:+998949731229" style="color:#f59e0b; font-weight:700;"><span id="contact-phone">+998 94 973-12-29</span></a></div>
-          <div><strong data-i18n="lblSpecialist">Mutaxassis:</strong> <a id="contact-telegram" href="https://t.me/Salohiddingeo1" target="_blank" rel="noopener" style="color:#06b6d4; text-decoration:underline;">@Salohiddingeo1</a></div>
-          <div><strong>Telegram Bot:</strong> <a id="contact-bot" href="https://t.me/geomarketuz_bot" target="_blank" rel="noopener" style="color:#06b6d4; text-decoration:underline;">@geomarketuz_bot</a></div>
-          <div><strong data-i18n="lblHours">Ish vaqti:</strong> <span id="contact-address">O'zbekiston bo'ylab yetkazib berish • 24/7 aloqa</span></div>
-          <div><strong>Email:</strong> <span id="contact-email">info@geo-market.uz</span></div>
+  <!-- Section 4: Project Case Bento Grid (White bg) -->
+  <section id="industries" class="section-white">
+    <div class="container">
+      <div class="project-top-grid">
+        <div>
+          <h2 class="project-title" data-i18n-html="projHeading">LOYIHA <span>YO'NALISHLARI</span></h2>
+          <p style="font-size:16px; color:#555; margin:0;" data-i18n="projDesc">
+            Qurilish maydonchasidan tortib chuqur konlar va suv havzalarigacha — sohaga mos uskunani bir bosishda tanlang.
+          </p>
         </div>
+        <button type="button" class="case-card" data-sector-cat="Taxeometrlar">
+          <img src="/images/bot/apeks_am02i_android.jpg" alt="Qurilish va Muhandislik Geodeziyasi" />
+          <div class="case-overlay">
+            <span class="case-title" data-i18n="case1Title">Qurilish &amp; Muhandislik</span>
+            <span class="case-sub" data-i18n="case1Sub">AM02 / AM02i Android Taxeometrlar →</span>
+          </div>
+        </button>
       </div>
 
-      <div class="lead-card">
-        <div id="cart-box" style="display:none; margin-bottom:14px;">
-          <div style="font-size:12px; color:#94a3b8; margin-bottom:6px;" data-i18n="selectedItems">Tanlangan uskunalar:</div>
+      <div class="project-bottom-grid">
+        <button type="button" class="case-card" data-sector-cat="GNSS uskunalari">
+          <img src="/images/bot/gnss_apeks_ap60_banner.jpg" alt="GIS va Kadastr Xaritalash" />
+          <div class="case-overlay">
+            <span class="case-title" data-i18n="case2Title">GIS &amp; Kadastr Tizimlari</span>
+            <span class="case-sub" data-i18n="case2Sub">1408-kanalli IMU-RTK GNSS →</span>
+          </div>
+        </button>
+        <button type="button" class="case-card" data-sector-cat="3D skanerlar">
+          <img src="/images/bot/ascan_x1_results.jpg" alt="3D Lazer Skanerlash" />
+          <div class="case-overlay">
+            <span class="case-title" data-i18n="case3Title">3D Lazer Skanerlash</span>
+            <span class="case-sub" data-i18n="case3Sub">AScan X1 SLAM 200K nuqta/s →</span>
+          </div>
+        </button>
+        <button type="button" class="case-card" data-sector-cat="Geodezik aksessuarlar">
+          <img src="/images/bot/at60w_tripod_full.jpg" alt="Monitoring va Aksessuarlar" />
+          <div class="case-overlay">
+            <span class="case-title" data-i18n="case4Title">Monitoring &amp; Aksessuarlar</span>
+            <span class="case-sub" data-i18n="case4Sub">Leica Prizmalar, Shtativ va Vexalar →</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Partnership CTA Banner (GET STARTED TODAY) -->
+  <section class="cta-banner">
+    <div class="container">
+      <h2 data-i18n="ctaTitle">BUGUNOQ BOSHLANG</h2>
+      <p data-i18n="ctaDesc">
+        Biz barqaror hamkorlikka ishonamiz. Bepul amaliy o'qitish, dala sharoitida sinov (Demo-test) va 24/7 texnik ko'mak orqali loyihalaringiz muvaffaqiyatini ta'minlaymiz.
+      </p>
+      <div class="cta-btn-row">
+        <a href="#order" class="btn-pill btn-pill-primary" data-i18n="ctaBtn1">Narx olish</a>
+        <a id="cta-tg-link" href="https://t.me/Salohiddingeo1" target="_blank" rel="noopener" class="btn-pill btn-pill-outline" data-i18n="ctaBtn2">So'rov yuborish</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: Tech Highlights / News Blog -->
+  <section id="news" class="section-white">
+    <div class="container">
+      <div class="section-title-center">
+        <h2 data-i18n-html="newsTitle">TEXNOLOGIK <span>YANGILIKLAR</span></h2>
+        <p data-i18n="newsSub">APEKS GNSS va zamonaviy geodeziya sohasidagi eng so'nggi yechimlar</p>
+      </div>
+      <div class="news-grid">
+        <article class="news-card">
+          <div class="news-img"><img src="/images/bot/ascan_x1_banner.jpg" alt="AScan X1 SLAM" /></div>
+          <div class="news-body">
+            <div class="news-date">AScan X1 • 3D SLAM LIDAR</div>
+            <h3 data-i18n="n1Title">GPS signali yo'q joylarda 3D skanerlash</h3>
+            <p data-i18n="n1Desc">Piyoda yurgan holda sekundiga 200 000 nuqta va 3 ta RGB kamera yordamida bino ichki va yer osti 3D modelini oling.</p>
+          </div>
+        </article>
+        <article class="news-card">
+          <div class="news-img"><img src="/images/bot/gnss_apeks_ap80_laser.jpg" alt="APEKS AP80 Pro" /></div>
+          <div class="news-body">
+            <div class="news-date">APEKS AP80 Pro • LASER + AR</div>
+            <h3 data-i18n="n2Title">120 metrli yashil lazer va AR razbivka</h3>
+            <p data-i18n="n2Desc">Borib bo'lmas xandaqlar va fasadlarni masofadan turib millimetrli aniqlikda o'lchang — hammasi 750 grammli korpusda.</p>
+          </div>
+        </article>
+        <article class="news-card">
+          <div class="news-img"><img src="/images/bot/gnss_apeks_ap20ar_stakeout.jpg" alt="ApekSurv AR" /></div>
+          <div class="news-body">
+            <div class="news-date">APEKSURV CAD • 120° IMU</div>
+            <h3 data-i18n="n3Title">AutoCAD DXF/DWG bilan tezkor razbivka</h3>
+            <p data-i18n="n3Desc">Cheksiz litsenziyali ApekSurv ilovasi va 120° kalibrlashsiz IMU bilan kunlik o'lchov unumdorligini 2 barobar oshiring.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: APEKS Dark Navy-Teal Footer + Inline Quote Form -->
+  <footer id="order" class="apeks-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4 data-i18n="fColContact">BIZ BILAN ALOQA</h4>
+        <ul class="footer-links">
+          <li><strong>Tel:</strong> <a id="contact-phone-link" href="tel:+998949731229" style="color:#96ffb1;"><span id="contact-phone">+998 94 973-12-29</span></a></li>
+          <li><strong>Telegram:</strong> <a id="contact-telegram" href="https://t.me/Salohiddingeo1" target="_blank" rel="noopener">@Salohiddingeo1</a></li>
+          <li><strong>Bot:</strong> <a id="contact-bot" href="https://t.me/geomarketuz_bot" target="_blank" rel="noopener">@geomarketuz_bot</a></li>
+          <li><strong>Email:</strong> <span id="contact-email">info@geo-market.uz</span></li>
+          <li><span id="contact-address">O'zbekiston bo'ylab yetkazib berish • 24/7 aloqa</span></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="fColNav">NAVIGATSIYA</h4>
+        <ul class="footer-links">
+          <li><a href="#top" data-i18n="fNavHome">Bosh sahifa</a></li>
+          <li><a href="#catalog" data-i18n="navProducts">Mahsulotlar</a></li>
+          <li><a href="#industries" data-i18n="navIndustries">Loyihalar</a></li>
+          <li><a href="#about" data-i18n="navAbout">Biz haqimizda</a></li>
+          <li><a href="#news" data-i18n="navNews">Texnologiyalar</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="fColProd">MAHSULOTLAR</h4>
+        <ul class="footer-links">
+          <li><button type="button" class="footer-cat-btn" data-sector-cat="GNSS uskunalari">GNSS RTK</button></li>
+          <li><button type="button" class="footer-cat-btn" data-sector-cat="Taxeometrlar">Taxeometrlar</button></li>
+          <li><button type="button" class="footer-cat-btn" data-sector-cat="3D skanerlar">3D SLAM Skanerlar</button></li>
+          <li><button type="button" class="footer-cat-btn" data-sector-cat="Kontroller va planshetlar">Kontrollerlar</button></li>
+          <li><button type="button" class="footer-cat-btn" data-sector-cat="Nivelirlar">Nivelirlar</button></li>
+          <li><button type="button" class="footer-cat-btn" data-sector-cat="Geodezik aksessuarlar">Aksessuarlar</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="fColQuote">HOZIROQ NARX OLISH</h4>
+        <div id="cart-box" style="display:none;">
+          <div style="font-size:12px; color:#96ffb1; margin-bottom:6px;" data-i18n="selectedItems">Tanlangan uskunalar:</div>
           <div id="cart-chips" class="cart-chip-list"></div>
         </div>
-
         <form id="lead-form">
-          <div class="form-grid">
-            <div class="field">
-              <label for="lead-name" data-i18n="fName">Ismingiz *</label>
-              <input id="lead-name" type="text" required placeholder="Jasurbek" />
+          <div class="footer-form-grid">
+            <div class="footer-field">
+              <input id="lead-name" type="text" required placeholder="Ismingiz *" />
             </div>
-            <div class="field">
-              <label for="lead-phone" data-i18n="fPhone">Telefon raqam *</label>
-              <input id="lead-phone" type="tel" required placeholder="+998 94 973-12-29" />
+            <div class="footer-field">
+              <input id="lead-phone" type="tel" required placeholder="Telefon * (+998...)" />
             </div>
-            <div class="field full">
-              <label for="lead-company" data-i18n="fCompany">Kompaniya / Tashkilot nomi</label>
-              <input id="lead-company" type="text" placeholder="GeoStroy MChJ" />
+            <div class="footer-field full">
+              <input id="lead-company" type="text" placeholder="Kompaniya nomi (ixtiyoriy)" />
             </div>
-            <div class="field full">
-              <label for="lead-message" data-i18n="fMsg">Izoh yoki savolingiz</label>
-              <textarea id="lead-message" rows="3" placeholder="Qaysi uskuna bo'yicha narx va maslahat kerak?"></textarea>
+            <div class="footer-field full">
+              <textarea id="lead-message" rows="2" placeholder="Qaysi uskuna bo'yicha narx va ma'lumot kerak?"></textarea>
             </div>
           </div>
-          <button id="lead-submit" type="submit" class="btn btn-amber" style="width:100%;" data-i18n="fSubmit">
-            Buyurtma / So'rov yuborish →
-          </button>
+          <button id="lead-submit" type="submit" class="footer-submit-btn" data-i18n="fSubmit">Yuborish</button>
           <div id="lead-feedback" style="margin-top:10px; font-size:13px; display:none;"></div>
         </form>
       </div>
     </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>© <span id="year"></span> GeoMarket.uz — <span data-i18n="footerRights">Barcha huquqlar himoyalangan.</span></div>
-      <div style="display:flex; gap:16px;">
-        <a href="https://t.me/geomarketuz_bot" target="_blank" rel="noopener" style="color:#06b6d4;">@geomarketuz_bot</a>
-        <a href="https://t.me/Salohiddingeo1" target="_blank" rel="noopener" style="color:#cbd5e1;">@Salohiddingeo1</a>
-      </div>
-    </div>
   </footer>
+
+  <div class="copyright-bar">
+    <div class="container copyright-inner">
+      <div>© <span id="year"></span> GEOMARKET.UZ — <span data-i18n="footerRights">Barcha huquqlar himoyalangan.</span></div>
+      <div>APEKS GNSS &amp; Leica Geodesy Partner • 24/7</div>
+    </div>
+  </div>
 
   <!-- Product Detail Modal -->
   <div id="product-modal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-panel">
       <div class="modal-head">
         <div>
-          <div id="m-category" class="eyebrow"></div>
-          <h3 id="m-title" style="margin:4px 0 2px; font-size:21px;"></h3>
-          <div id="m-brand" style="font-size:12px; color:#64748b;"></div>
+          <div id="m-category" style="font-size:12px; font-weight:700; color:#016c8a; text-transform:uppercase;"></div>
+          <h3 id="m-title" style="margin:4px 0 2px; font-size:22px; color:#000;"></h3>
+          <div id="m-brand" style="font-size:12px; color:#666;"></div>
         </div>
         <button id="m-close" class="close-btn" aria-label="Yopish">✕</button>
       </div>
       <div id="m-media" class="modal-media"></div>
       <div id="m-thumbs" class="gallery-thumbs" style="display:none;"></div>
-      <p id="m-desc" style="font-size:14px; color:#334155; margin:0 0 12px;"></p>
-      <div style="font-size:12px; font-weight:700; color:#0f172a; text-transform:uppercase;" data-i18n="modalSpecs">Texnik xususiyatlari</div>
+      <p id="m-desc" style="font-size:14px; color:#333; margin:0 0 12px;"></p>
+      <div style="font-size:12px; font-weight:700; color:#000; text-transform:uppercase;" data-i18n="modalSpecs">Texnik xususiyatlari</div>
       <ul id="m-specs" class="specs-list"></ul>
       <div id="m-analysis" class="analysis-box" style="display:none;"></div>
-      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding-top:14px; border-top:1px solid #e2e8f0;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding-top:14px; border-top:1px solid #e5e7eb;">
         <div>
           <span id="m-price" class="price-usd"></span>
           <span id="m-uzs" class="price-uzs"></span>
         </div>
         <div style="display:flex; gap:8px;">
-          <a href="https://t.me/Salohiddingeo1" target="_blank" rel="noopener" class="btn btn-light-outline btn-sm" data-i18n="modalTg">@Salohiddingeo1</a>
-          <button id="m-add-cart" class="btn btn-amber btn-sm" data-i18n="modalAddCart">Buyurtma savatiga qo'shish</button>
+          <a href="https://t.me/Salohiddingeo1" target="_blank" rel="noopener" class="btn btn-outline-teal btn-sm" data-i18n="modalTg">@Salohiddingeo1</a>
+          <button id="m-add-cart" class="btn btn-teal btn-sm" data-i18n="modalAddCart">So'rovga qo'shish</button>
         </div>
       </div>
     </div>
