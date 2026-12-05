@@ -11,6 +11,8 @@ services:
         value: production
       - key: SESSION_SECRET
         generateValue: true
+      - key: ADMIN_PATH
+        value: /boshqaruv-x94k
       - key: ADMIN_USER
         value: admin
       - key: ADMIN_PASS

@@ -1,3 +1,4 @@
+const fs = require("node:fs");
 const path = require("node:path");
 const express = require("express");
 const store = require("./src/store");
@@ -13,6 +14,12 @@ const {
 } = require("./src/auth");
 
 const PORT = Number(process.env.PORT) || 3000;
+const rawAdminPath = String(process.env.ADMIN_PATH || "/boshqaruv-x94k").trim();
+const ADMIN_PATH = (rawAdminPath.startsWith("/") ? rawAdminPath : "/" + rawAdminPath).replace(/\/+$/, "") || "/boshqaruv-x94k";
+const ADMIN_HTML = fs
+  .readFileSync(path.join(__dirname, "views", "admin.html"), "utf8")
+  .replace("__ADMIN_JS__", `${ADMIN_PATH}/admin.js`);
+const ADMIN_JS_PATH = path.join(__dirname, "views", "admin.js");
 const app = express();
 
 app.set("trust proxy", 1);
@@ -261,9 +268,19 @@ app.put("/api/admin/settings", requireAdmin, async (req, res, next) => {
   }
 });
 
-// Clean HTML routes
-app.get("/admin", (req, res) => {
-  res.sendFile(path.join(__dirname, "public", "admin.html"));
+// Private Admin Panel routes (hidden from public /admin)
+app.get(ADMIN_PATH, (req, res) => {
+  res.setHeader("X-Robots-Tag", "noindex, nofollow");
+  res.type("html").send(ADMIN_HTML);
+});
+
+app.get(`${ADMIN_PATH}/admin.js`, (req, res) => {
+  res.setHeader("X-Robots-Tag", "noindex, nofollow");
+  res.sendFile(ADMIN_JS_PATH);
+});
+
+app.get(["/admin", "/admin.html", "/admin.js"], (req, res) => {
+  res.status(404).type("text").send("Not Found");
 });
 
 app.get("/", (req, res) => {
