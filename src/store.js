@@ -82,8 +82,11 @@ async function initPostgres() {
       image_url TEXT NOT NULL DEFAULT '',
       short_desc TEXT NOT NULL DEFAULT '',
       specs JSONB NOT NULL DEFAULT '[]'::jsonb,
+      meta JSONB NOT NULL DEFAULT '{}'::jsonb,
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
+
+    ALTER TABLE gm_products ADD COLUMN IF NOT EXISTS meta JSONB NOT NULL DEFAULT '{}'::jsonb;
 
     CREATE TABLE IF NOT EXISTS gm_leads (
       id TEXT PRIMARY KEY,
@@ -112,23 +115,28 @@ async function initPostgres() {
     );
   }
 
-  const { rows: settingsRows } = await pool.query(
-    "SELECT value FROM gm_settings WHERE key = 'site'"
+  // One-time sync of @geomarketuz_bot catalog & contact settings
+  const { rows: syncRows } = await pool.query(
+    "SELECT value FROM gm_settings WHERE key = 'bot_catalog_v1'"
   );
-  if (settingsRows.length === 0) {
+  if (syncRows.length === 0) {
     await pool.query(
-      "INSERT INTO gm_settings (key, value) VALUES ('site', $1::jsonb)",
+      "INSERT INTO gm_settings (key, value) VALUES ('site', $1::jsonb) ON CONFLICT (key) DO UPDATE SET value = $1::jsonb",
       [JSON.stringify(DEFAULT_SETTINGS)]
     );
-  }
 
-  const { rows: prodCount } = await pool.query("SELECT COUNT(*)::int AS cnt FROM gm_products");
-  if (prodCount[0].cnt === 0) {
+    // Replace initial generic placeholder products (prd-*) if present, keep any custom admin products
+    await pool.query("DELETE FROM gm_products WHERE id LIKE 'prd-%'");
+
     for (const p of DEFAULT_PRODUCTS) {
       await pool.query(
         `INSERT INTO gm_products
-         (id, name, brand, category, price_usd, status, featured, icon, image_url, short_desc, specs)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11::jsonb)`,
+         (id, name, brand, category, price_usd, status, featured, icon, image_url, short_desc, specs, meta)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11::jsonb,$12::jsonb)
+         ON CONFLICT (id) DO UPDATE SET
+           name=EXCLUDED.name, brand=EXCLUDED.brand, category=EXCLUDED.category,
+           icon=EXCLUDED.icon, image_url=EXCLUDED.image_url,
+           short_desc=EXCLUDED.short_desc, specs=EXCLUDED.specs, meta=EXCLUDED.meta`,
         [
           p.id,
           p.name,
@@ -140,19 +148,16 @@ async function initPostgres() {
           p.icon,
           p.imageUrl || "",
           p.shortDesc,
-          JSON.stringify(p.specs || [])
+          JSON.stringify(p.specs || []),
+          JSON.stringify(p.meta || {})
         ]
       );
     }
-  } else {
-    for (const p of DEFAULT_PRODUCTS) {
-      if (p.imageUrl) {
-        await pool.query(
-          "UPDATE gm_products SET image_url = $2 WHERE id = $1 AND (image_url IS NULL OR image_url = '')",
-          [p.id, p.imageUrl]
-        );
-      }
-    }
+
+    await pool.query(
+      "INSERT INTO gm_settings (key, value) VALUES ('bot_catalog_v1', $1::jsonb)",
+      [JSON.stringify({ syncedAt: new Date().toISOString(), count: DEFAULT_PRODUCTS.length })]
+    );
   }
 
   const { rows: leadCount } = await pool.query("SELECT COUNT(*)::int AS cnt FROM gm_leads");
@@ -191,10 +196,20 @@ function initJson() {
           passwordHash: hashPassword(adminPass)
         }
       ],
+      botCatalogSynced: true,
       settings: { ...DEFAULT_SETTINGS },
       products: DEFAULT_PRODUCTS.map((p) => ({ ...p, createdAt: new Date().toISOString() })),
       leads: DEFAULT_LEADS.map((l) => ({ ...l }))
     };
+    writeJsonDb(db);
+  } else if (!db.botCatalogSynced) {
+    const customProducts = (db.products || []).filter((p) => !String(p.id).startsWith("prd-"));
+    db.settings = { ...DEFAULT_SETTINGS };
+    db.products = [
+      ...customProducts,
+      ...DEFAULT_PRODUCTS.map((p) => ({ ...p, createdAt: new Date().toISOString() }))
+    ];
+    db.botCatalogSynced = true;
     writeJsonDb(db);
   }
 }
@@ -227,6 +242,7 @@ function mapPgProduct(row) {
     imageUrl: row.image_url || "",
     shortDesc: row.short_desc,
     specs: Array.isArray(row.specs) ? row.specs : [],
+    meta: row.meta && typeof row.meta === "object" ? row.meta : {},
     createdAt: row.created_at
   };
 }
@@ -260,9 +276,10 @@ async function updateSettings(patch) {
   const next = {
     ...current,
     brandName: String(patch.brandName ?? current.brandName).slice(0, 60),
-    tagline: String(patch.tagline ?? current.tagline).slice(0, 100),
+    tagline: String(patch.tagline ?? current.tagline).slice(0, 120),
     phone: String(patch.phone ?? current.phone).slice(0, 40),
     telegram: String(patch.telegram ?? current.telegram).slice(0, 120),
+    botUrl: String(patch.botUrl ?? current.botUrl ?? "").slice(0, 120),
     email: String(patch.email ?? current.email).slice(0, 80),
     address: String(patch.address ?? current.address).slice(0, 200),
     usdRate: Math.max(1, Number(patch.usdRate ?? current.usdRate) || 12850),
@@ -287,7 +304,7 @@ async function getProducts(filters = {}) {
   let list;
   if (mode === "postgres") {
     const { rows } = await pool.query(
-      "SELECT * FROM gm_products ORDER BY featured DESC, created_at DESC"
+      "SELECT * FROM gm_products ORDER BY featured DESC, created_at ASC"
     );
     list = rows.map(mapPgProduct);
   } else {
@@ -305,7 +322,9 @@ async function getProducts(filters = {}) {
         p.name.toLowerCase().includes(q) ||
         p.brand.toLowerCase().includes(q) ||
         p.category.toLowerCase().includes(q) ||
-        p.shortDesc.toLowerCase().includes(q)
+        p.shortDesc.toLowerCase().includes(q) ||
+        String(p.meta?.nameRu || "").toLowerCase().includes(q) ||
+        String(p.meta?.shortDescRu || "").toLowerCase().includes(q)
     );
   }
   return list;
@@ -316,7 +335,7 @@ async function createProduct(input) {
     id: genId("prd"),
     name: String(input.name || "").trim().slice(0, 120),
     brand: String(input.brand || "").trim().slice(0, 80),
-    category: String(input.category || "GNSS RTK").trim().slice(0, 60),
+    category: String(input.category || "GNSS uskunalari").trim().slice(0, 60),
     priceUsd: Math.max(0, Number(input.priceUsd) || 0),
     status: ["in_stock", "on_order", "out_of_stock"].includes(input.status)
       ? input.status
@@ -326,16 +345,17 @@ async function createProduct(input) {
       ? input.icon
       : "gnss",
     imageUrl: String(input.imageUrl || "").trim().slice(0, 400),
-    shortDesc: String(input.shortDesc || "").trim().slice(0, 400),
+    shortDesc: String(input.shortDesc || "").trim().slice(0, 500),
     specs: normalizeSpecs(input.specs),
+    meta: input.meta && typeof input.meta === "object" ? input.meta : {},
     createdAt: new Date().toISOString()
   };
 
   if (mode === "postgres") {
     await pool.query(
       `INSERT INTO gm_products
-       (id, name, brand, category, price_usd, status, featured, icon, image_url, short_desc, specs, created_at)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11::jsonb,$12)`,
+       (id, name, brand, category, price_usd, status, featured, icon, image_url, short_desc, specs, meta, created_at)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11::jsonb,$12::jsonb,$13)`,
       [
         product.id,
         product.name,
@@ -348,6 +368,7 @@ async function createProduct(input) {
         product.imageUrl,
         product.shortDesc,
         JSON.stringify(product.specs),
+        JSON.stringify(product.meta),
         product.createdAt
       ]
     );
@@ -378,13 +399,14 @@ async function updateProduct(id, input) {
         ? input.icon
         : cur.icon,
       imageUrl: input.imageUrl !== undefined ? String(input.imageUrl).trim().slice(0, 400) : cur.imageUrl,
-      shortDesc: input.shortDesc !== undefined ? String(input.shortDesc).trim().slice(0, 400) : cur.shortDesc,
-      specs: input.specs !== undefined ? normalizeSpecs(input.specs) : cur.specs
+      shortDesc: input.shortDesc !== undefined ? String(input.shortDesc).trim().slice(0, 500) : cur.shortDesc,
+      specs: input.specs !== undefined ? normalizeSpecs(input.specs) : cur.specs,
+      meta: input.meta && typeof input.meta === "object" ? { ...(cur.meta || {}), ...input.meta } : cur.meta
     };
     await pool.query(
       `UPDATE gm_products SET
        name=$2, brand=$3, category=$4, price_usd=$5, status=$6, featured=$7,
-       icon=$8, image_url=$9, short_desc=$10, specs=$11::jsonb
+       icon=$8, image_url=$9, short_desc=$10, specs=$11::jsonb, meta=$12::jsonb
        WHERE id=$1`,
       [
         id,
@@ -397,7 +419,8 @@ async function updateProduct(id, input) {
         next.icon,
         next.imageUrl,
         next.shortDesc,
-        JSON.stringify(next.specs)
+        JSON.stringify(next.specs),
+        JSON.stringify(next.meta || {})
       ]
     );
     return next;
@@ -421,8 +444,9 @@ async function updateProduct(id, input) {
       ? input.icon
       : cur.icon,
     imageUrl: input.imageUrl !== undefined ? String(input.imageUrl).trim().slice(0, 400) : cur.imageUrl,
-    shortDesc: input.shortDesc !== undefined ? String(input.shortDesc).trim().slice(0, 400) : cur.shortDesc,
-    specs: input.specs !== undefined ? normalizeSpecs(input.specs) : cur.specs
+    shortDesc: input.shortDesc !== undefined ? String(input.shortDesc).trim().slice(0, 500) : cur.shortDesc,
+    specs: input.specs !== undefined ? normalizeSpecs(input.specs) : cur.specs,
+    meta: input.meta && typeof input.meta === "object" ? { ...(cur.meta || {}), ...input.meta } : (cur.meta || {})
   };
   db.products[idx] = next;
   writeJsonDb(db);

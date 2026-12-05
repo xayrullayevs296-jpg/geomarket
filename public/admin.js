@@ -174,7 +174,7 @@
             </div>
           </td>
           <td>${esc(p.category)}</td>
-          <td><strong>$${Number(p.priceUsd).toLocaleString("en-US")}</strong></td>
+          <td><strong>${Number(p.priceUsd) > 0 ? "$" + Number(p.priceUsd).toLocaleString("en-US") : "Narx so'rash"}</strong></td>
           <td><span class="status-pill status-${esc(p.status)}">${esc(STATUS_LABELS[p.status] || p.status)}</span></td>
           <td>
             <div style="display:flex; gap:6px;">
