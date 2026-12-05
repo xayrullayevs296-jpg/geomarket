@@ -19,6 +19,7 @@
         </span>
       </a>
       <nav class="nav-links">
+        <a href="#sectors">Sohalar</a>
         <a href="#catalog">Katalog</a>
         <a href="#services">Servis &amp; Kalibrlash</a>
         <a href="#order">Ariza qoldirish</a>
@@ -47,7 +48,7 @@
         </p>
         <div class="hero-cta">
           <a href="#catalog" class="btn btn-amber">Katalogni ko'rish →</a>
-          <a href="#order" class="btn btn-dark-outline">Bepul konsultatsiya</a>
+          <a href="#order" class="btn btn-dark-outline">Bepul Demo-test buyurtma</a>
         </div>
         <div class="hero-stats">
           <div>
@@ -56,7 +57,7 @@
           </div>
           <div>
             <div id="stat-products" class="stat-val amber">8+</div>
-            <div class="stat-lbl">Katalogdagi uskunalar</div>
+            <div class="stat-lbl">Ombordagi uskunalar</div>
           </div>
           <div>
             <div class="stat-val cyan">24 oy</div>
@@ -65,35 +66,63 @@
         </div>
       </div>
 
-      <div class="hero-card">
-        <div class="hero-card-top">
-          <span>SYSTEM: GEO-RTK &amp; TOTAL STATION</span>
-          <span class="tag-cyan">1408 KANAL</span>
+      <div class="hero-visual">
+        <div class="hero-photo-wrap">
+          <img src="/images/hero-surveying.jpg" alt="Qurilish maydonida lazerli elektron taxeometr" />
+          <div class="hero-photo-scrim"></div>
+          <div class="hero-hud-top">
+            <span class="hud-badge live">● LASER TRACKING ON</span>
+            <span class="hud-badge">41°18'N 69°14'E</span>
+          </div>
+          <div class="hero-hud-bottom">
+            <div>
+              <div class="hero-hud-title">Dala sharoitida sinovdan o'tgan</div>
+              <div class="hero-hud-sub">IP68 himoya • Metrologik qiyoslash bilan</div>
+            </div>
+            <a href="#catalog" class="btn btn-amber btn-sm">Modellar →</a>
+          </div>
         </div>
-        <svg viewBox="0 0 360 210" width="100%" aria-label="Geodezik uskuna sxemasi">
-          <path d="M10 175 Q 90 140, 180 165 T 350 150" fill="none" stroke="#1e293b" stroke-width="1.5"/>
-          <path d="M10 192 Q 110 162, 200 184 T 350 174" fill="none" stroke="#1e293b" stroke-width="1.5"/>
-          <circle cx="180" cy="92" r="68" fill="none" stroke="#334155" stroke-dasharray="4 4"/>
-          <line x1="95" y1="92" x2="265" y2="92" stroke="#334155" stroke-width="1"/>
-          <line x1="180" y1="16" x2="180" y2="168" stroke="#334155" stroke-width="1"/>
-          <line x1="180" y1="122" x2="132" y2="195" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
-          <line x1="180" y1="122" x2="228" y2="195" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
-          <line x1="180" y1="122" x2="180" y2="200" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
-          <rect x="155" y="99" width="50" height="24" rx="4" fill="#f59e0b"/>
-          <rect x="162" y="61" width="36" height="40" rx="6" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5"/>
-          <circle cx="180" cy="81" r="11" fill="#0b1117" stroke="#06b6d4" stroke-width="2.5"/>
-          <circle cx="180" cy="81" r="4" fill="#06b6d4"/>
-          <path d="M164 55 C164 43, 196 43, 196 55 Z" fill="#f59e0b"/>
-          <line x1="191" y1="81" x2="315" y2="59" stroke="#06b6d4" stroke-width="2" stroke-dasharray="5 3"/>
-          <circle cx="315" cy="59" r="5" fill="#06b6d4"/>
-          <text x="235" y="45" fill="#06b6d4" font-size="12" font-family="monospace">IMU 60°</text>
-          <text x="22" y="40" fill="#94a3b8" font-size="12" font-family="monospace">N 41°18'42"</text>
-          <text x="22" y="56" fill="#94a3b8" font-size="12" font-family="monospace">E 69°14'26"</text>
-        </svg>
-        <div class="hero-card-foot">
-          <span>IP68 suv va changdan himoya</span>
-          <strong style="color:#f59e0b">QQS bilan shartnoma</strong>
-        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brands Strip -->
+  <section class="brands-bar">
+    <div class="container brands-list">
+      <span>LEICA GEOSYSTEMS</span>
+      <span>TRIMBLE</span>
+      <span>SOUTH SURVEY</span>
+      <span>HI-TARGET</span>
+      <span>DJI ENTERPRISE</span>
+      <span>BRUNTON</span>
+      <span>ESTWING</span>
+    </div>
+  </section>
+
+  <!-- Sectors Quick Filter -->
+  <section id="sectors" class="sectors-band">
+    <div class="container">
+      <div class="sectors-grid">
+        <button type="button" class="sector-card" data-sector-cat="Taxeometrlar">
+          <div class="sector-tag">01 / QURILISH</div>
+          <h3>Qurilish va Yo'lsozlik</h3>
+          <p>1"–2" aniqlikdagi taxeometrlar va raqamli nivelirlar →</p>
+        </button>
+        <button type="button" class="sector-card" data-sector-cat="Geologiya">
+          <div class="sector-tag">02 / KONCHILIK</div>
+          <h3>Geologiya va Qidiruv</h3>
+          <p>Brunton kompas, georadar GPR, XRF analizator va bolg'alar →</p>
+        </button>
+        <button type="button" class="sector-card" data-sector-cat="GNSS RTK">
+          <div class="sector-tag">03 / KADASTR</div>
+          <h3>Kadastr va Yer Tuzish</h3>
+          <p>IMU 60° tilt funksiyali ixcham GNSS RTK roverlar →</p>
+        </button>
+        <button type="button" class="sector-card" data-sector-cat="UAV LiDAR">
+          <div class="sector-tag">04 / KARYER</div>
+          <h3>Aerosyomka va LiDAR</h3>
+          <p>Karyer hajmini 3D hisoblovchi dron majmualari →</p>
+        </button>
       </div>
     </div>
   </section>
@@ -217,13 +246,13 @@
       <div class="modal-head">
         <div>
           <div id="m-category" class="eyebrow"></div>
-          <h3 id="m-title" style="margin:4px 0 2px; font-size:20px;"></h3>
+          <h3 id="m-title" style="margin:4px 0 2px; font-size:21px;"></h3>
           <div id="m-brand" style="font-size:12px; color:#64748b;"></div>
         </div>
         <button id="m-close" class="close-btn" aria-label="Yopish">✕</button>
       </div>
-      <div id="m-media" class="product-media" style="height:170px; margin-bottom:14px;"></div>
-      <p id="m-desc" style="font-size:14px; color:#334155; margin:0 0 10px;"></p>
+      <div id="m-media" class="modal-media"></div>
+      <p id="m-desc" style="font-size:14px; color:#334155; margin:0 0 12px;"></p>
       <div style="font-size:12px; font-weight:700; color:#0f172a; text-transform:uppercase;">Texnik xususiyatlari</div>
       <ul id="m-specs" class="specs-list"></ul>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; padding-top:14px; border-top:1px solid #e2e8f0;">

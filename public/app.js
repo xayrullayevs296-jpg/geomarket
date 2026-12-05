@@ -152,30 +152,37 @@
           ? `<img src="${esc(p.imageUrl)}" alt="${esc(p.name)}" loading="lazy" />`
           : window.getEquipmentSvg(p.icon);
         const topBadge = p.featured ? `<span class="product-top-badge">Tavsiya</span>` : "";
+        const specPills = (p.specs || [])
+          .slice(0, 2)
+          .map((sp) => `<span class="spec-pill">${esc(sp.length > 34 ? sp.slice(0, 32) + "..." : sp)}</span>`)
+          .join("");
         return `
         <article class="product-card">
-          <div>
-            <div class="product-media">${topBadge}${media}</div>
-            <div style="margin-top:12px;">
-              <div class="product-meta">
-                <span>${esc(p.category)}</span>
-                <span style="color:#64748b;">${esc(p.brand)}</span>
-              </div>
+          <div class="product-media">
+            ${topBadge}
+            <span class="product-cat-badge">${esc(p.category)}</span>
+            ${media}
+            <div class="product-media-overlay"></div>
+          </div>
+          <div class="product-body">
+            <div>
+              <div class="product-brand">${esc(p.brand)}</div>
               <h3 class="product-title">${esc(p.name)}</h3>
               <p class="product-desc">${esc(p.shortDesc)}</p>
+              ${specPills ? `<div class="spec-pills">${specPills}</div>` : ""}
             </div>
-          </div>
-          <div>
-            <div class="product-price-row">
-              <div>
-                <span class="price-usd">${formatUsd(p.priceUsd)}</span>
-                <span class="price-uzs">~ ${formatUzs(p.priceUsd)}</span>
+            <div>
+              <div class="product-price-row">
+                <div>
+                  <span class="price-usd">${formatUsd(p.priceUsd)}</span>
+                  <span class="price-uzs">~ ${formatUzs(p.priceUsd)}</span>
+                </div>
+                <span class="status-pill status-${esc(p.status)}">${esc(STATUS_LABELS[p.status] || p.status)}</span>
               </div>
-              <span class="status-pill status-${esc(p.status)}">${esc(STATUS_LABELS[p.status] || p.status)}</span>
-            </div>
-            <div class="card-actions" style="margin-top:12px;">
-              <button type="button" class="btn btn-light-outline btn-sm" data-detail="${esc(p.id)}">Batafsil</button>
-              <button type="button" class="btn btn-amber btn-sm" data-add="${esc(p.id)}">+ Savatga</button>
+              <div class="card-actions" style="margin-top:12px;">
+                <button type="button" class="btn btn-light-outline btn-sm" data-detail="${esc(p.id)}">Batafsil</button>
+                <button type="button" class="btn btn-amber btn-sm" data-add="${esc(p.id)}">+ Savatga</button>
+              </div>
             </div>
           </div>
         </article>`;
@@ -238,6 +245,15 @@
   }
 
   // Events
+  document.querySelectorAll("[data-sector-cat]").forEach((card) => {
+    card.addEventListener("click", () => {
+      state.activeCategory = card.getAttribute("data-sector-cat");
+      renderCategories();
+      renderProducts();
+      document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+    });
+  });
+
   document.getElementById("search-input").addEventListener("input", (e) => {
     state.search = e.target.value;
     renderProducts();

@@ -22,7 +22,7 @@ const DEFAULT_PRODUCTS = [
     status: "in_stock",
     featured: true,
     icon: "gnss",
-    imageUrl: "",
+    imageUrl: "/images/gnss-rtk.jpg",
     shortDesc: "1408 kanalli, 60° IMU qiyalik kompensatsiyali ixcham GNSS RTK qabul qilgich.",
     specs: [
       "Kanallar soni: 1408 (GPS, GLONASS, BeiDou, Galileo)",
@@ -41,7 +41,7 @@ const DEFAULT_PRODUCTS = [
     status: "in_stock",
     featured: true,
     icon: "total_station",
-    imageUrl: "",
+    imageUrl: "/images/total-station.jpg",
     shortDesc: "2 soniyali burchak aniqligi va 1000m refleksorsiz masofa o'lchagichga ega elektron taxeometr.",
     specs: [
       "Burchak aniqligi: 2\" (1\" variant mavjud)",
@@ -60,7 +60,7 @@ const DEFAULT_PRODUCTS = [
     status: "in_stock",
     featured: true,
     icon: "compass",
-    imageUrl: "",
+    imageUrl: "/images/brunton-compass.jpg",
     shortDesc: "Qatlam yotish burchagi, azimut va struktura o'lchovlari uchun professional geologik kompas.",
     specs: [
       "Aniqlik: ±0.5° azimut, ±1° qiyalik",
@@ -78,7 +78,7 @@ const DEFAULT_PRODUCTS = [
     status: "on_order",
     featured: true,
     icon: "drone",
-    imageUrl: "",
+    imageUrl: "/images/uav-lidar.jpg",
     shortDesc: "Karerlar hajmi va murakkab rel'efni 3D lazer skanerlash uchun dron kompleksi.",
     specs: [
       "Skanerlash tezligi: 240 000 nuqta/sek",
@@ -96,7 +96,7 @@ const DEFAULT_PRODUCTS = [
     status: "on_order",
     featured: false,
     icon: "radar",
-    imageUrl: "",
+    imageUrl: "/images/georadar.jpg",
     shortDesc: "30 metrgacha yer osti bo'shliqlari, kommunikatsiyalar va geologik qatlamlarni ko'rish radari.",
     specs: [
       "Chuqurlik: 0.5 m dan 30 m gacha (antennaga bog'liq)",
@@ -107,13 +107,13 @@ const DEFAULT_PRODUCTS = [
   {
     id: "prd-level-dl32",
     name: "Raqamli Nivelir DL-32",
-    brand: "Trimble / South",
+    brand: "Leica / Trimble",
     category: "Nivelirlar",
     priceUsd: 890,
     status: "in_stock",
     featured: false,
     icon: "level",
-    imageUrl: "",
+    imageUrl: "/images/level.jpg",
     shortDesc: "Invar va fiberglas shtrix-kod reykalari bilan avtomatik balandlik o'lchovchi raqamli nivelir.",
     specs: [
       "Aniqlik: 0.7 mm / 1 km ikki yo'nalishda",
@@ -130,7 +130,7 @@ const DEFAULT_PRODUCTS = [
     status: "on_order",
     featured: false,
     icon: "radar",
-    imageUrl: "",
+    imageUrl: "/images/xrf-analyzer.jpg",
     shortDesc: "Dala sharoitida 10 soniyada 35+ kimyoviy element va metall tarkibini aniqlovchi spektrometr.",
     specs: [
       "Elementlar diapazoni: Mg dan U gacha",
@@ -147,7 +147,7 @@ const DEFAULT_PRODUCTS = [
     status: "in_stock",
     featured: false,
     icon: "compass",
-    imageUrl: "",
+    imageUrl: "/images/rock-hammer.jpg",
     shortDesc: "Bir bo'lakli po'latdan zarb qilingan geologik bolg'a, 10x triplet lupa va dala sumkasi.",
     specs: [
       "Material: Zarb qilingan amerika po'lati (620g)",

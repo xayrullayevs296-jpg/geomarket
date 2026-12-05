@@ -144,6 +144,15 @@ async function initPostgres() {
         ]
       );
     }
+  } else {
+    for (const p of DEFAULT_PRODUCTS) {
+      if (p.imageUrl) {
+        await pool.query(
+          "UPDATE gm_products SET image_url = $2 WHERE id = $1 AND (image_url IS NULL OR image_url = '')",
+          [p.id, p.imageUrl]
+        );
+      }
+    }
   }
 
   const { rows: leadCount } = await pool.query("SELECT COUNT(*)::int AS cnt FROM gm_leads");
