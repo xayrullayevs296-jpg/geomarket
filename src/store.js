@@ -160,6 +160,10 @@ async function initPostgres() {
     );
   }
 
+  await pool.query(
+    "UPDATE gm_products SET image_url = '/images/bot/apeks_apl32.jpg', meta = jsonb_set(meta, '{gallery}', '[\"/images/bot/apeks_apl32.jpg\"]'::jsonb) WHERE id = 'niv_apl32' AND image_url = '/images/level.jpg'"
+  );
+
   const { rows: leadCount } = await pool.query("SELECT COUNT(*)::int AS cnt FROM gm_leads");
   if (leadCount[0].cnt === 0) {
     for (const l of DEFAULT_LEADS) {
@@ -380,29 +384,50 @@ async function createProduct(input) {
   return product;
 }
 
+function buildUpdatedProduct(cur, input) {
+  const nextImageUrl =
+    input.imageUrl !== undefined ? String(input.imageUrl).trim().slice(0, 400) : cur.imageUrl;
+  const nextMeta =
+    input.meta && typeof input.meta === "object"
+      ? { ...(cur.meta || {}), ...input.meta }
+      : { ...(cur.meta || {}) };
+
+  if (nextImageUrl !== cur.imageUrl && !(input.meta && Array.isArray(input.meta.gallery))) {
+    const prevGallery = Array.isArray(nextMeta.gallery) ? nextMeta.gallery : [];
+    if (!nextImageUrl) {
+      nextMeta.gallery = prevGallery.filter((u) => u !== cur.imageUrl);
+    } else if (prevGallery.length <= 1) {
+      nextMeta.gallery = [nextImageUrl];
+    } else {
+      nextMeta.gallery = [nextImageUrl, ...prevGallery.filter((u) => u !== cur.imageUrl && u !== nextImageUrl)];
+    }
+  }
+
+  return {
+    ...cur,
+    name: String(input.name ?? cur.name).trim().slice(0, 120),
+    brand: String(input.brand ?? cur.brand).trim().slice(0, 80),
+    category: String(input.category ?? cur.category).trim().slice(0, 60),
+    priceUsd: input.priceUsd !== undefined ? Math.max(0, Number(input.priceUsd) || 0) : cur.priceUsd,
+    status: ["in_stock", "on_order", "out_of_stock"].includes(input.status)
+      ? input.status
+      : cur.status,
+    featured: input.featured !== undefined ? Boolean(input.featured) : cur.featured,
+    icon: ["gnss", "total_station", "compass", "drone", "radar", "level"].includes(input.icon)
+      ? input.icon
+      : cur.icon,
+    imageUrl: nextImageUrl,
+    shortDesc: input.shortDesc !== undefined ? String(input.shortDesc).trim().slice(0, 500) : cur.shortDesc,
+    specs: input.specs !== undefined ? normalizeSpecs(input.specs) : cur.specs,
+    meta: nextMeta
+  };
+}
+
 async function updateProduct(id, input) {
   if (mode === "postgres") {
     const { rows } = await pool.query("SELECT * FROM gm_products WHERE id = $1", [id]);
     if (rows.length === 0) return null;
-    const cur = mapPgProduct(rows[0]);
-    const next = {
-      ...cur,
-      name: String(input.name ?? cur.name).trim().slice(0, 120),
-      brand: String(input.brand ?? cur.brand).trim().slice(0, 80),
-      category: String(input.category ?? cur.category).trim().slice(0, 60),
-      priceUsd: input.priceUsd !== undefined ? Math.max(0, Number(input.priceUsd) || 0) : cur.priceUsd,
-      status: ["in_stock", "on_order", "out_of_stock"].includes(input.status)
-        ? input.status
-        : cur.status,
-      featured: input.featured !== undefined ? Boolean(input.featured) : cur.featured,
-      icon: ["gnss", "total_station", "compass", "drone", "radar", "level"].includes(input.icon)
-        ? input.icon
-        : cur.icon,
-      imageUrl: input.imageUrl !== undefined ? String(input.imageUrl).trim().slice(0, 400) : cur.imageUrl,
-      shortDesc: input.shortDesc !== undefined ? String(input.shortDesc).trim().slice(0, 500) : cur.shortDesc,
-      specs: input.specs !== undefined ? normalizeSpecs(input.specs) : cur.specs,
-      meta: input.meta && typeof input.meta === "object" ? { ...(cur.meta || {}), ...input.meta } : cur.meta
-    };
+    const next = buildUpdatedProduct(mapPgProduct(rows[0]), input);
     await pool.query(
       `UPDATE gm_products SET
        name=$2, brand=$3, category=$4, price_usd=$5, status=$6, featured=$7,
@@ -429,25 +454,7 @@ async function updateProduct(id, input) {
   const db = readJsonDb();
   const idx = db.products.findIndex((p) => p.id === id);
   if (idx === -1) return null;
-  const cur = db.products[idx];
-  const next = {
-    ...cur,
-    name: String(input.name ?? cur.name).trim().slice(0, 120),
-    brand: String(input.brand ?? cur.brand).trim().slice(0, 80),
-    category: String(input.category ?? cur.category).trim().slice(0, 60),
-    priceUsd: input.priceUsd !== undefined ? Math.max(0, Number(input.priceUsd) || 0) : cur.priceUsd,
-    status: ["in_stock", "on_order", "out_of_stock"].includes(input.status)
-      ? input.status
-      : cur.status,
-    featured: input.featured !== undefined ? Boolean(input.featured) : cur.featured,
-    icon: ["gnss", "total_station", "compass", "drone", "radar", "level"].includes(input.icon)
-      ? input.icon
-      : cur.icon,
-    imageUrl: input.imageUrl !== undefined ? String(input.imageUrl).trim().slice(0, 400) : cur.imageUrl,
-    shortDesc: input.shortDesc !== undefined ? String(input.shortDesc).trim().slice(0, 500) : cur.shortDesc,
-    specs: input.specs !== undefined ? normalizeSpecs(input.specs) : cur.specs,
-    meta: input.meta && typeof input.meta === "object" ? { ...(cur.meta || {}), ...input.meta } : (cur.meta || {})
-  };
+  const next = buildUpdatedProduct(db.products[idx], input);
   db.products[idx] = next;
   writeJsonDb(db);
   return next;
