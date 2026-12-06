@@ -16,7 +16,7 @@
           <div class="brand-logo-text">
             <span class="brand-logo-accent">GEO</span><span class="brand-logo-white">MARKET</span>
           </div>
-          <span id="nav-tagline" class="brand-sub">APEKS GNSS • Geodeziya uskunalari</span>
+          <span id="nav-tagline" class="brand-sub" data-i18n="tagline">APEKS GNSS • Geodeziya uskunalari</span>
         </div>
       </a>
 
@@ -32,6 +32,9 @@
         <div class="lang-switch" aria-label="Til tanlash">
           <button type="button" class="lang-btn active" data-lang="uz">O'Z</button>
           <button type="button" class="lang-btn" data-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="tr">TR</button>
+          <button type="button" class="lang-btn" data-lang="zh">中文</button>
         </div>
         <a href="#order" class="nav-inquiry-btn">
           <span data-i18n="navInquiry">SO'ROV</span>
@@ -109,7 +112,7 @@
           <div class="counter-label" data-i18n="cnt1">Mijozlar mamnuniyati</div>
         </div>
         <div class="counter-box">
-          <div class="counter-num">2 yil</div>
+          <div class="counter-num" data-i18n="cnt2Val">2 yil</div>
           <div class="counter-label" data-i18n="cnt2">Rasmiy servis kafolati</div>
         </div>
         <div class="counter-box">
@@ -229,7 +232,7 @@
           <li><strong>Telegram:</strong> <a id="contact-telegram" href="https://t.me/Salohiddingeo1" target="_blank" rel="noopener">@Salohiddingeo1</a></li>
           <li><strong>Bot:</strong> <a id="contact-bot" href="https://t.me/geomarketuz_bot" target="_blank" rel="noopener">@geomarketuz_bot</a></li>
           <li><strong>Email:</strong> <span id="contact-email">info@geo-market.uz</span></li>
-          <li><span id="contact-address">O'zbekiston bo'ylab yetkazib berish • 24/7 aloqa</span></li>
+          <li><span id="contact-address" data-i18n="addressText">O'zbekiston bo'ylab yetkazib berish • 24/7 aloqa</span></li>
         </ul>
       </div>
 
@@ -247,12 +250,12 @@
       <div class="footer-col">
         <h4 data-i18n="fColProd">MAHSULOTLAR</h4>
         <ul class="footer-links">
-          <li><button type="button" class="footer-cat-btn" data-sector-cat="GNSS uskunalari">GNSS RTK</button></li>
-          <li><button type="button" class="footer-cat-btn" data-sector-cat="Taxeometrlar">Taxeometrlar</button></li>
-          <li><button type="button" class="footer-cat-btn" data-sector-cat="3D skanerlar">3D SLAM Skanerlar</button></li>
-          <li><button type="button" class="footer-cat-btn" data-sector-cat="Kontroller va planshetlar">Kontrollerlar</button></li>
-          <li><button type="button" class="footer-cat-btn" data-sector-cat="Nivelirlar">Nivelirlar</button></li>
-          <li><button type="button" class="footer-cat-btn" data-sector-cat="Geodezik aksessuarlar">Aksessuarlar</button></li>
+          <li><button type="button" class="footer-cat-btn" data-sector-cat="GNSS uskunalari" data-cat-key="GNSS uskunalari">GNSS RTK</button></li>
+          <li><button type="button" class="footer-cat-btn" data-sector-cat="Taxeometrlar" data-cat-key="Taxeometrlar">Taxeometrlar</button></li>
+          <li><button type="button" class="footer-cat-btn" data-sector-cat="3D skanerlar" data-cat-key="3D skanerlar">3D SLAM Skanerlar</button></li>
+          <li><button type="button" class="footer-cat-btn" data-sector-cat="Kontroller va planshetlar" data-cat-key="Kontroller va planshetlar">Kontrollerlar</button></li>
+          <li><button type="button" class="footer-cat-btn" data-sector-cat="Nivelirlar" data-cat-key="Nivelirlar">Nivelirlar</button></li>
+          <li><button type="button" class="footer-cat-btn" data-sector-cat="Geodezik aksessuarlar" data-cat-key="Geodezik aksessuarlar">Aksessuarlar</button></li>
         </ul>
       </div>
 
@@ -287,7 +290,7 @@
   <div class="copyright-bar">
     <div class="container copyright-inner">
       <div>© <span id="year"></span> GEOMARKET.UZ — <span data-i18n="footerRights">Barcha huquqlar himoyalangan.</span></div>
-      <div>APEKS GNSS &amp; Leica Geodesy Partner • 24/7</div>
+      <div data-i18n="footerPartner">APEKS GNSS &amp; Leica Geodesy Partner • 24/7</div>
     </div>
   </div>
 
@@ -324,6 +327,7 @@
   <div id="toast" class="toast"></div>
 
   <script src="/icons.js"></script>
+  <script src="/i18n.js"></script>
   <script src="/app.js"></script>
 </body>
 </html>

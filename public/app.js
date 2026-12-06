@@ -1,4 +1,10 @@
 (function () {
+  const I18N = window.GM_I18N || { UI: {}, CATEGORY_LABELS: {}, HERO_SLIDES: [], PRODUCTS: {} };
+  const UI = I18N.UI;
+  const HERO_SLIDES = I18N.HERO_SLIDES || [];
+  const CATEGORY_LABELS = I18N.CATEGORY_LABELS || {};
+  const PRODUCT_TRANS = I18N.PRODUCTS || {};
+
   const state = {
     lang: localStorage.getItem("gm_lang") || "uz",
     settings: null,
@@ -10,214 +16,10 @@
     slideIdx: 0
   };
 
-  const HERO_SLIDES = [
-    {
-      kickerUz: "ALL IN ONE • FLAGMAN",
-      kickerRu: "ALL IN ONE • ФЛАГМАН",
-      titleUz: "APEKS AP80 PRO",
-      titleRu: "APEKS AP80 PRO",
-      subUz: "Lazer + AR + Vision + 3D hammasi bitta 750 grammli mustahkam korpusda.",
-      subRu: "Лазер 120 м + AR-вынос + 3D-моделирование в одном корпусе весом 750 г.",
-      specsUz: ["120m Yashil Lazer", "Ikki Kamera (AR + Vision)", "120° IMU", "1408 Kanal", "IP67"],
-      specsRu: ["Лазер 120 м", "2 Камеры (AR + Vision)", "IMU 120°", "1408 Каналов", "IP67"],
-      img: "/images/bot/gnss_apeks_ap80_banner.jpg",
-      cat: "GNSS uskunalari"
-    },
-    {
-      kickerUz: "PRECISION FOR PROGRESS",
-      kickerRu: "PRECISION FOR PROGRESS",
-      titleUz: "ASCAN X1 SLAM 3D",
-      titleRu: "ASCAN X1 SLAM 3D",
-      subUz: "Harakatda ishlovchi mobil 3D lazer skaner — shtativ va GPS signalisiz 3D modellar.",
-      subRu: "Мобильный ручной 3D лазерный сканер — съемка помещений и шахт на ходу без GPS.",
-      specsUz: ["70m Skanerlash", "200 000 nuqta/sek", "1 sm Aniqlik", "3x RGB Kamera"],
-      specsRu: ["Дальность 70 м", "200 000 точек/сек", "Точность 1 см", "3 RGB Камеры"],
-      img: "/images/bot/ascan_x1_banner.jpg",
-      cat: "3D skanerlar"
-    },
-    {
-      kickerUz: "120M LAZER QO'LINGIZDA",
-      kickerRu: "ЛАЗЕР 120М В ВАШИХ РУКАХ",
-      titleUz: "APEKS AP40 LASER+",
-      titleRu: "APEKS AP40 LASER+",
-      subUz: "Quyoshda ham aniq ko'rinadigan 120m yashil lazer va AR vizual razbivka.",
-      subRu: "Дальнобойный зеленый лазер 120 м с визуальным выносом AR и весом 750 г.",
-      specsUz: ["120m Yashil Lazer", "5MP + 5MP AR", "18 soat batareya", "IP68"],
-      specsRu: ["Зеленый лазер 120 м", "5МП + 5МП AR", "18 ч работы", "IP68"],
-      img: "/images/bot/gnss_apeks_ap40.png",
-      cat: "GNSS uskunalari"
-    },
-    {
-      kickerUz: "5W BAZA • 25 KM MASOFA",
-      kickerRu: "БАЗА 5W • ДАЛЬНОСТЬ 25 КМ",
-      titleUz: "APEKS MAX 5 + AP40",
-      titleRu: "APEKS MAX 5 + AP40",
-      subUz: "Tashqi akkumulyator va kabellarsiz to'liq avtonom Baza + Rover komplekti.",
-      subRu: "Автономный комплект База + Ровер без внешних аккумуляторов и проводов.",
-      specsUz: ["1.39\" Sensor Ekran", "5W UHF + LoRa", "25 km Masofa", "13 200 mA·soat"],
-      specsRu: ["Сенсорный экран 1.39\"", "5Вт UHF + LoRa", "До 25 км", "13 200 мА·ч"],
-      img: "/images/bot/gnss_apeks_max5.png",
-      cat: "GNSS uskunalari"
-    },
-    {
-      kickerUz: "SMART TAXEOMETR • ANDROID OS",
-      kickerRu: "СМАРТ-ТАХЕОМЕТР • ANDROID OS",
-      titleUz: "APEKS AM02i ANDROID",
-      titleRu: "APEKS AM02i ANDROID",
-      subUz: "AutoCAD DXF/DWG chizmalarni bevosita taxeometr ekranida ochib razbivka qiling.",
-      subRu: "Работайте с чертежами AutoCAD DXF/DWG прямо на сенсорном экране прибора.",
-      specsUz: ["2\" Aniqlik", "1000m Prizmasiz", "4000m Prizmaga", "Wi-Fi & Bluetooth"],
-      specsRu: ["Точность 2\"", "1000 м без отраж.", "4000 м на призму", "Wi-Fi & Bluetooth"],
-      img: "/images/bot/apeks_am02i_android.jpg",
-      cat: "Taxeometrlar"
-    }
-  ];
-
-  const UI = {
-    uz: {
-      navProducts: "Mahsulotlar",
-      navIndustries: "Loyihalar",
-      navAbout: "Biz haqimizda",
-      navNews: "Texnologiyalar",
-      navContact: "Aloqa",
-      navInquiry: "SO'ROV",
-      heroBtnCatalog: "Batafsil ko'rish",
-      heroBtnInquiry: "Narx so'rash",
-      prodDisplayTitle: "MAHSULOTLAR <span>KATALOGI</span>",
-      prodDisplaySub: "Innovatsion geodezik va o'lchov uskunalarining O'zbekistondagi ishonchli yetkazib beruvchisi",
-      searchPh: "Model, brend yoki toifa bo'yicha qidirish...",
-      allCat: "Barchasi",
-      foundSuffix: "ta uskuna",
-      noResults: "Qidiruv bo'yicha uskuna topilmadi. Filtrlarni tozalab ko'ring.",
-      featured: "TOP",
-      btnDetail: "Batafsil",
-      btnAdd: "+ So'rovga",
-      askPrice: "Narx so'rash",
-      askPriceSub: "Operator orqali kelishiladi",
-      in_stock: "Omborda bor",
-      on_order: "Buyurtmaga",
-      out_of_stock: "Vaqtincha yo'q",
-      aboutHeading: "GEOMARKET.UZ — <span>APEKS GNSS</span> RASMIY HAMKORI",
-      aboutCopy: "Biz O'zbekistondagi geodeziya, kadastr, qurilish va kon-qidiruv mutaxassislariga eng zamonaviy GNSS RTK tizimlari, Android taxeometrlar, 3D SLAM lazer skanerlar va ApekSurv CAD dasturiy yechimlarini yetkazib beramiz. Har bir pribor to'liq tekshiruv, o'qitish va rasmiy kafolat bilan topshiriladi.",
-      aboutBtn: "Hamkorlik boshlash",
-      cnt1: "Mijozlar mamnuniyati",
-      cnt2: "Rasmiy servis kafolati",
-      cnt3: "Davlatlarda APEKS tajribasi",
-      cnt4: "Katalogdagi priborlar",
-      projHeading: "LOYIHA <span>YO'NALISHLARI</span>",
-      projDesc: "Qurilish maydonchasidan tortib chuqur konlar va suv havzalarigacha — sohaga mos uskunani bir bosishda tanlang.",
-      case1Title: "Qurilish & Muhandislik",
-      case1Sub: "AM02 / AM02i Android Taxeometrlar →",
-      case2Title: "GIS & Kadastr Tizimlari",
-      case2Sub: "1408-kanalli IMU-RTK GNSS →",
-      case3Title: "3D Lazer Skanerlash",
-      case3Sub: "AScan X1 SLAM 200K nuqta/s →",
-      case4Title: "Monitoring & Aksessuarlar",
-      case4Sub: "Leica Prizmalar, Shtativ va Vexalar →",
-      ctaTitle: "BUGUNOQ BOSHLANG",
-      ctaDesc: "Biz barqaror hamkorlikka ishonamiz. Bepul amaliy o'qitish, dala sharoitida sinov (Demo-test) va 24/7 texnik ko'mak orqali loyihalaringiz muvaffaqiyatini ta'minlaymiz.",
-      ctaBtn1: "Narx olish",
-      ctaBtn2: "So'rov yuborish",
-      newsTitle: "TEXNOLOGIK <span>YANGILIKLAR</span>",
-      newsSub: "APEKS GNSS va zamonaviy geodeziya sohasidagi eng so'nggi yechimlar",
-      n1Title: "GPS signali yo'q joylarda 3D skanerlash",
-      n1Desc: "Piyoda yurgan holda sekundiga 200 000 nuqta va 3 ta RGB kamera yordamida bino ichki va yer osti 3D modelini oling.",
-      n2Title: "120 metrli yashil lazer va AR razbivka",
-      n2Desc: "Borib bo'lmas xandaqlar va fasadlarni masofadan turib millimetrli aniqlikda o'lchang — hammasi 750 grammli korpusda.",
-      n3Title: "AutoCAD DXF/DWG bilan tezkor razbivka",
-      n3Desc: "Cheksiz litsenziyali ApekSurv ilovasi va 120° kalibrlashsiz IMU bilan kunlik o'lchov unumdorligini 2 barobar oshiring.",
-      fColContact: "BIZ BILAN ALOQA",
-      fColNav: "NAVIGATSIYA",
-      fNavHome: "Bosh sahifa",
-      fColProd: "MAHSULOTLAR",
-      fColQuote: "HOZIROQ NARX OLISH",
-      selectedItems: "Tanlangan uskunalar:",
-      fNamePh: "Ismingiz *",
-      fPhonePh: "Telefon * (+998...)",
-      fCompPh: "Kompaniya nomi (ixtiyoriy)",
-      fMsgPh: "Qaysi uskuna bo'yicha narx va ma'lumot kerak?",
-      fSubmit: "Yuborish",
-      footerRights: "Barcha huquqlar himoyalangan.",
-      modalSpecs: "Texnik xususiyatlari",
-      modalAnalysisTitle: "Mutaxassis tahlili:",
-      modalTg: "@Salohiddingeo1",
-      modalAddCart: "So'rovga qo'shish",
-      sentOk: "Rahmat! Arizangiz qabul qilindi. Tez orada mutaxassisimiz aloqaga chiqadi."
-    },
-    ru: {
-      navProducts: "Продукты",
-      navIndustries: "Отрасли",
-      navAbout: "О нас",
-      navNews: "Технологии",
-      navContact: "Контакты",
-      navInquiry: "ЗАПРОС",
-      heroBtnCatalog: "Смотреть модель",
-      heroBtnInquiry: "Узнать цену",
-      prodDisplayTitle: "КАТАЛОГ <span>ОБОРУДОВАНИЯ</span>",
-      prodDisplaySub: "Надежный поставщик инновационных геодезических и измерительных приборов в Узбекистане",
-      searchPh: "Поиск по модели, бренду или разделу...",
-      allCat: "Все разделы",
-      foundSuffix: "позиций",
-      noResults: "По вашему запросу ничего не найдено. Сбросьте фильтры.",
-      featured: "ХИТ",
-      btnDetail: "Подробнее",
-      btnAdd: "+ В запрос",
-      askPrice: "Уточнить цену",
-      askPriceSub: "По запросу у специалиста",
-      in_stock: "В наличии",
-      on_order: "Под заказ",
-      out_of_stock: "Нет в наличии",
-      aboutHeading: "GEOMARKET.UZ — ОФИЦИАЛЬНЫЙ ПАРТНЕР <span>APEKS GNSS</span>",
-      aboutCopy: "Мы поставляем геодезистам, кадастровым инженерам и строительным компаниям Узбекистана новейшие GNSS RTK системы, Android-тахеометры, 3D SLAM сканеры и ПО ApekSurv CAD с полной проверкой, обучением и гарантией.",
-      aboutBtn: "Начать сотрудничество",
-      cnt1: "Довольных клиентов",
-      cnt2: "Официальная гарантия",
-      cnt3: "Стран присутствия APEKS",
-      cnt4: "Моделей в каталоге",
-      projHeading: "ОТРАСЛЕВЫЕ <span>РЕШЕНИЯ</span>",
-      projDesc: "От строительных площадок до глубоких карьеров и водоемов — выберите оборудование под вашу задачу.",
-      case1Title: "Строительство и Инжиниринг",
-      case1Sub: "Тахеометры AM02 / AM02i Android →",
-      case2Title: "ГИС и Кадастровая съемка",
-      case2Sub: "1408-канальные IMU-RTK GNSS →",
-      case3Title: "3D Лазерное Сканирование",
-      case3Sub: "AScan X1 SLAM 200K точек/с →",
-      case4Title: "Мониторинг и Аксессуары",
-      case4Sub: "Призмы Leica, Штативы и Вехи →",
-      ctaTitle: "НАЧНИТЕ СЕГОДНЯ",
-      ctaDesc: "Мы верим в долгосрочное партнерство. Бесплатное обучение, полевой тест-драйв приборов и круглосуточная техподдержка 24/7 для успеха ваших проектов.",
-      ctaBtn1: "Получить КП",
-      ctaBtn2: "Отправить запрос",
-      newsTitle: "ТЕХНОЛОГИИ И <span>НОВОСТИ</span>",
-      newsSub: "Передовые разработки APEKS GNSS и решения для современной геодезии",
-      n1Title: "3D сканирование без сигнала GPS",
-      n1Desc: "Создавайте цветное RGB-облако точек внутри зданий, тоннелей и шахт на скорости 200 000 точек/сек.",
-      n2Title: "Зеленый лазер 120 м и AR видеовынос",
-      n2Desc: "Снимайте недоступные фасады и котлованы дистанционно с миллиметровой точностью в корпусе весом 750 г.",
-      n3Title: "Быстрая разбивка по AutoCAD DXF/DWG",
-      n3Desc: "ПО ApekSurv с бессрочной лицензией и IMU 120° ускоряет полевые измерения в 2 раза.",
-      fColContact: "КОНТАКТЫ",
-      fColNav: "НАВИГАЦИЯ",
-      fNavHome: "Главная",
-      fColProd: "ПРОДУКЦИЯ",
-      fColQuote: "БЫСТРЫЙ ЗАПРОС ЦЕНЫ",
-      selectedItems: "Выбранные приборы:",
-      fNamePh: "Ваше имя *",
-      fPhonePh: "Телефон * (+998...)",
-      fCompPh: "Компания (необязательно)",
-      fMsgPh: "Какой прибор вас интересует?",
-      fSubmit: "Отправить",
-      footerRights: "Все права защищены.",
-      modalSpecs: "Технические характеристики",
-      modalAnalysisTitle: "Экспертная оценка:",
-      modalTg: "@Salohiddingeo1",
-      modalAddCart: "Добавить в запрос",
-      sentOk: "Спасибо! Заявка принята. Наш специалист свяжется с вами в ближайшее время."
-    }
-  };
+  if (!UI[state.lang]) state.lang = "uz";
 
   function tr(key) {
-    return (UI[state.lang] && UI[state.lang][key]) || UI.uz[key] || key;
+    return (UI[state.lang] && UI[state.lang][key]) || (UI.uz && UI.uz[key]) || key;
   }
 
   function esc(str) {
@@ -228,22 +30,42 @@
       .replace(/"/g, "&quot;");
   }
 
+  function getProdLocale(p) {
+    return (PRODUCT_TRANS[p.id] && PRODUCT_TRANS[p.id][state.lang]) || null;
+  }
+
   function getProdName(p) {
-    return state.lang === "ru" && p.meta?.nameRu ? p.meta.nameRu : p.name;
+    if (state.lang === "ru" && p.meta?.nameRu) return p.meta.nameRu;
+    const loc = getProdLocale(p);
+    return (loc && loc.name) || p.name;
   }
+
   function getProdCat(p) {
-    return state.lang === "ru" && p.meta?.categoryRu ? p.meta.categoryRu : p.category;
+    const map = CATEGORY_LABELS[p.category];
+    if (map && map[state.lang]) return map[state.lang];
+    if (state.lang === "ru" && p.meta?.categoryRu) return p.meta.categoryRu;
+    return p.category;
   }
+
   function getProdDesc(p) {
-    return state.lang === "ru" && p.meta?.shortDescRu ? p.meta.shortDescRu : p.shortDesc;
+    if (state.lang === "ru" && p.meta?.shortDescRu) return p.meta.shortDescRu;
+    const loc = getProdLocale(p);
+    return (loc && loc.shortDesc) || p.shortDesc;
   }
+
   function getProdSpecs(p) {
-    return state.lang === "ru" && Array.isArray(p.meta?.specsRu) && p.meta.specsRu.length
-      ? p.meta.specsRu
-      : p.specs || [];
+    if (state.lang === "ru" && Array.isArray(p.meta?.specsRu) && p.meta.specsRu.length) {
+      return p.meta.specsRu;
+    }
+    const loc = getProdLocale(p);
+    return (loc && Array.isArray(loc.specs) && loc.specs.length ? loc.specs : p.specs) || [];
   }
+
   function getProdAnalysis(p) {
-    return state.lang === "ru" ? p.meta?.analysisRu : p.meta?.analysisUz;
+    if (state.lang === "ru") return p.meta?.analysisRu;
+    if (state.lang === "uz") return p.meta?.analysisUz;
+    const loc = getProdLocale(p);
+    return (loc && loc.analysis) || p.meta?.analysisUz;
   }
 
   function formatUsd(val) {
@@ -252,7 +74,7 @@
   function formatUzs(usd) {
     const rate = state.settings?.usdRate || 12850;
     const sum = Math.round(Number(usd || 0) * rate);
-    return sum.toLocaleString("ru-RU") + (state.lang === "ru" ? " сум" : " so'm");
+    return sum.toLocaleString("ru-RU") + " " + tr("currencySuffix");
   }
 
   function showToast(msg) {
@@ -313,19 +135,16 @@
     const dotsEl = document.getElementById("hero-dots");
 
     slidesEl.innerHTML = HERO_SLIDES.map((s, idx) => {
-      const kicker = state.lang === "ru" ? s.kickerRu : s.kickerUz;
-      const title = state.lang === "ru" ? s.titleRu : s.titleUz;
-      const sub = state.lang === "ru" ? s.subRu : s.subUz;
-      const specs = state.lang === "ru" ? s.specsRu : s.specsUz;
+      const content = s[state.lang] || s.uz;
       return `
       <div class="hero-slide ${idx === state.slideIdx ? "active" : ""}">
         <div class="hero-slide-grid">
           <div>
-            <span class="hero-kicker">${esc(kicker)}</span>
-            <h2 class="hero-slide-title">${esc(title)}</h2>
-            <p class="hero-slide-sub">${esc(sub)}</p>
+            <span class="hero-kicker">${esc(content.kicker)}</span>
+            <h2 class="hero-slide-title">${esc(content.title)}</h2>
+            <p class="hero-slide-sub">${esc(content.sub)}</p>
             <div class="hero-spec-list">
-              ${specs.map((sp) => `<span class="hero-spec-chip">${esc(sp)}</span>`).join("")}
+              ${(content.specs || []).map((sp) => `<span class="hero-spec-chip">${esc(sp)}</span>`).join("")}
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:12px;">
               <button type="button" class="btn-pill btn-pill-primary" data-hero-cat="${esc(s.cat)}">${esc(tr("heroBtnCatalog"))}</button>
@@ -333,7 +152,7 @@
             </div>
           </div>
           <div class="hero-media-box">
-            <img src="${esc(s.img)}" alt="${esc(title)}" />
+            <img src="${esc(s.img)}" alt="${esc(content.title)}" />
           </div>
         </div>
       </div>`;
@@ -360,6 +179,7 @@
   }
 
   function applyLanguage() {
+    document.documentElement.lang = state.lang;
     document.querySelectorAll(".lang-btn").forEach((b) => {
       b.classList.toggle("active", b.dataset.lang === state.lang);
     });
@@ -368,6 +188,11 @@
     });
     document.querySelectorAll("[data-i18n-html]").forEach((el) => {
       el.innerHTML = tr(el.getAttribute("data-i18n-html"));
+    });
+    document.querySelectorAll("[data-cat-key]").forEach((el) => {
+      const ck = el.getAttribute("data-cat-key");
+      const map = CATEGORY_LABELS[ck];
+      if (map && map[state.lang]) el.textContent = map[state.lang];
     });
     document.getElementById("search-input").placeholder = tr("searchPh");
     document.getElementById("lead-name").placeholder = tr("fNamePh");
@@ -381,12 +206,10 @@
 
   function applySettings(s) {
     if (!s) return;
-    document.getElementById("nav-tagline").textContent = s.tagline || "";
     const telHref = "tel:" + String(s.phone || "").replace(/\s+/g, "");
     document.getElementById("contact-phone").textContent = s.phone || "";
     document.getElementById("contact-phone-link").href = telHref;
     document.getElementById("dock-phone").href = telHref;
-    document.getElementById("contact-address").textContent = s.address || "";
     document.getElementById("contact-email").textContent = s.email || "";
     const tg = document.getElementById("contact-telegram");
     tg.href = s.telegram || "#";
@@ -428,14 +251,19 @@
     const q = state.search.trim().toLowerCase();
     const list = state.products.filter((p) => {
       const catOk = state.activeCategory === "all" || p.category === state.activeCategory;
+      const curName = getProdName(p).toLowerCase();
+      const curDesc = getProdDesc(p).toLowerCase();
+      const curCat = getProdCat(p).toLowerCase();
       const searchOk =
         !q ||
+        curName.includes(q) ||
+        curDesc.includes(q) ||
+        curCat.includes(q) ||
         p.name.toLowerCase().includes(q) ||
         p.brand.toLowerCase().includes(q) ||
         p.category.toLowerCase().includes(q) ||
         p.shortDesc.toLowerCase().includes(q) ||
-        String(p.meta?.nameRu || "").toLowerCase().includes(q) ||
-        String(p.meta?.shortDescRu || "").toLowerCase().includes(q);
+        String(p.meta?.nameRu || "").toLowerCase().includes(q);
       return catOk && searchOk;
     });
 
