@@ -522,11 +522,14 @@
     document.getElementById("m-title").textContent = title;
     document.getElementById("m-brand").textContent = product.brand;
 
-    const gallery = Array.isArray(product.meta?.gallery) && product.meta.gallery.length
-      ? product.meta.gallery
-      : product.imageUrl
-      ? [product.imageUrl]
-      : [];
+    const rawGallery = Array.isArray(product.meta?.gallery) ? product.meta.gallery : [];
+    const gallery = product.imageUrl
+      ? rawGallery.includes(product.imageUrl)
+        ? [product.imageUrl, ...rawGallery.filter((u) => u !== product.imageUrl)]
+        : rawGallery.length > 1
+        ? [product.imageUrl, ...rawGallery.slice(1)]
+        : [product.imageUrl]
+      : rawGallery;
 
     if (gallery.length > 0) {
       setModalImage(gallery[0], title);
