@@ -291,10 +291,10 @@
           .slice(0, 2)
           .map((sp) => `<span class="spec-pill">${esc(sp.length > 36 ? sp.slice(0, 34) + "..." : sp)}</span>`)
           .join("");
-        const priceHtml =
+        const priceRowHtml =
           Number(p.priceUsd) > 0
-            ? `<span class="price-usd">${formatUsd(p.priceUsd)}</span><span class="price-uzs">~ ${formatUzs(p.priceUsd)}</span>`
-            : `<span class="price-usd" style="font-size:15px;">${esc(tr("askPrice"))}</span><span class="price-uzs">${esc(tr("askPriceSub"))}</span>`;
+            ? `<div class="product-price-row"><div><span class="price-usd">${formatUsd(p.priceUsd)}</span><span class="price-uzs">~ ${formatUzs(p.priceUsd)}</span></div></div>`
+            : "";
 
         return `
         <article class="product-card">
@@ -311,13 +311,9 @@
               ${specPills ? `<div class="spec-pills">${specPills}</div>` : ""}
             </div>
             <div>
-              <div class="product-price-row">
-                <div>${priceHtml}</div>
-                <span class="status-pill status-${esc(p.status)}">${esc(tr(p.status))}</span>
-              </div>
+              ${priceRowHtml}
               <div class="card-actions" style="margin-top:12px;">
-                <button type="button" class="btn btn-outline-teal btn-sm" data-detail="${esc(p.id)}">${esc(tr("btnDetail"))}</button>
-                <button type="button" class="btn btn-teal btn-sm" data-add="${esc(p.id)}">${esc(tr("btnAdd"))}</button>
+                <button type="button" class="btn btn-teal btn-sm" data-detail="${esc(p.id)}">${esc(tr("btnDetail"))}</button>
               </div>
             </div>
           </div>
