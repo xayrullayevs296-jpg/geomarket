@@ -1,4 +1,4 @@
-# GeoMarket.uz — Geodeziya va Geologiya Uskunalari Sayti + Admin Panel
+# Geo-Market.uz — Geodeziya va Geologiya Uskunalari Sayti + Admin Panel
 
 **Render.com** uchun maxsus tayyorlangan juda yengil (atigi 2 ta npm paket: `express` va `pg`), tezkor va professional boshqaruv panelli veb-sayt.
 

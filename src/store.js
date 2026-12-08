@@ -164,6 +164,10 @@ async function initPostgres() {
     "UPDATE gm_products SET image_url = '/images/bot/apeks_apl32.jpg', meta = jsonb_set(meta, '{gallery}', '[\"/images/bot/apeks_apl32.jpg\"]'::jsonb) WHERE id = 'niv_apl32' AND image_url = '/images/level.jpg'"
   );
 
+  await pool.query(
+    "UPDATE gm_settings SET value = value || '{\"brandName\":\"GEO-MARKET.UZ\",\"heroBadge\":\"GEO-MARKET.UZ • RASMIY KATALOG & 24/7 SERVIS\"}'::jsonb WHERE key = 'site' AND (value->>'brandName' = 'GEOMARKET.UZ' OR value->>'brandName' = 'GEOMARKET')"
+  );
+
   const { rows: leadCount } = await pool.query("SELECT COUNT(*)::int AS cnt FROM gm_leads");
   if (leadCount[0].cnt === 0) {
     for (const l of DEFAULT_LEADS) {

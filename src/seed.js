@@ -1,5 +1,5 @@
 const DEFAULT_SETTINGS = {
-  brandName: "GEOMARKET.UZ",
+  brandName: "GEO-MARKET.UZ",
   tagline: "Geodezik va o'lchov uskunalari rasmiy do'koni",
   phone: "+998 94 973-12-29",
   telegram: "https://t.me/Salohiddingeo1",
@@ -7,7 +7,7 @@ const DEFAULT_SETTINGS = {
   email: "info@geo-market.uz",
   address: "O'zbekiston bo'ylab yetkazib berish • 24/7 aloqa",
   usdRate: 12850,
-  heroBadge: "GEOMARKET.UZ • RASMIY KATALOG & 24/7 SERVIS",
+  heroBadge: "GEO-MARKET.UZ • RASMIY KATALOG & 24/7 SERVIS",
   heroTitle: "Zamonaviy, yuqori aniqlikdagi geodezik va o'lchov uskunalari",
   heroSubtitle:
     "APEKS GNSS RTK tizimlari, Android taxeometrlar, Ascan X1 3D SLAM skanerlar, optik nivelirlar, eholotlar va Leica/Topcon aksessuarlari eng qulay shartlarda."
@@ -100,7 +100,7 @@ const DEFAULT_PRODUCTS = [
     status: "in_stock",
     featured: false,
     icon: "level",
-    imageUrl: "/images/level.jpg",
+    imageUrl: "/images/bot/apeks_apl32.jpg",
     shortDesc: "32x kattalashtirish va Air-Damping vibratsiyaga chidamli kompensatorli pretsizion optik nivelir.",
     specs: [
       "Aniqlik (1 km ikki yo'nalishda): 1.0 mm (mikrometr bilan 0.5 mm)",
@@ -122,7 +122,7 @@ const DEFAULT_PRODUCTS = [
       ],
       analysisUz: "Og'ir texnika ishlayotgan maydonda havoli kompensator tebranishlarni 0.3 soniyada so'ndirib, 100 metrgacha aniq o'lchash imkonini beradi.",
       analysisRu: "Пневматический демпфер мгновенно гасит вибрации от тяжелой строительной техники на площадке.",
-      gallery: ["/images/level.jpg"]
+      gallery: ["/images/bot/apeks_apl32.jpg"]
     }
   },
 

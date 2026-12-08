@@ -35,10 +35,19 @@ app.use((req, res, next) => {
 app.use(express.json({ limit: "1mb" }));
 app.use(express.urlencoded({ extended: false }));
 
-// Static assets (CSS/JS/icons) with lightweight caching
+// Static assets: keep images cached, revalidate HTML/CSS/JS immediately
+app.use(
+  "/images",
+  express.static(path.join(__dirname, "public", "images"), {
+    maxAge: process.env.NODE_ENV === "production" ? "1d" : 0
+  })
+);
 app.use(
   express.static(path.join(__dirname, "public"), {
-    maxAge: process.env.NODE_ENV === "production" ? "1h" : 0
+    maxAge: 0,
+    setHeaders: (res) => {
+      res.setHeader("Cache-Control", "no-cache");
+    }
   })
 );
 
