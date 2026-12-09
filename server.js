@@ -37,8 +37,12 @@ app.use((req, res, next) => {
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("X-Frame-Options", "SAMEORIGIN");
   res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
-  if (String(req.hostname || "").toLowerCase().endsWith(".onrender.com")) {
+  const host = String(req.hostname || "").toLowerCase();
+  if (host.endsWith(".onrender.com")) {
     res.setHeader("X-Robots-Tag", "noindex, follow");
+    if (req.path !== "/api/health" && (req.method === "GET" || req.method === "HEAD")) {
+      return res.redirect(301, `https://geo-market.uz${req.originalUrl}`);
+    }
   }
   next();
 });
