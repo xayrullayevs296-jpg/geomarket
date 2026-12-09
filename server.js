@@ -3,6 +3,13 @@ const path = require("node:path");
 const express = require("express");
 const store = require("./src/store");
 const {
+  buildRobotsTxt,
+  buildSitemapXml,
+  buildHomeJsonLd,
+  renderSsrProducts,
+  renderProductPage
+} = require("./src/seo");
+const {
   setSessionCookie,
   clearSessionCookie,
   requireAdmin,
@@ -20,6 +27,7 @@ const ADMIN_HTML = fs
   .readFileSync(path.join(__dirname, "views", "admin.html"), "utf8")
   .replace("__ADMIN_JS__", `${ADMIN_PATH}/admin.js`);
 const ADMIN_JS_PATH = path.join(__dirname, "views", "admin.js");
+const INDEX_HTML_TEMPLATE = fs.readFileSync(path.join(__dirname, "public", "index.html"), "utf8");
 const app = express();
 
 app.set("trust proxy", 1);
@@ -29,6 +37,9 @@ app.use((req, res, next) => {
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("X-Frame-Options", "SAMEORIGIN");
   res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  if (String(req.hostname || "").toLowerCase().endsWith(".onrender.com")) {
+    res.setHeader("X-Robots-Tag", "noindex, follow");
+  }
   next();
 });
 
@@ -44,6 +55,7 @@ app.use(
 );
 app.use(
   express.static(path.join(__dirname, "public"), {
+    index: false,
     maxAge: 0,
     setHeaders: (res) => {
       res.setHeader("Cache-Control", "no-cache");
@@ -292,8 +304,60 @@ app.get(["/admin", "/admin.html", "/admin.js"], (req, res) => {
   res.status(404).type("text").send("Not Found");
 });
 
-app.get("/", (req, res) => {
-  res.sendFile(path.join(__dirname, "public", "index.html"));
+app.get("/robots.txt", (req, res) => {
+  res.type("text/plain; charset=utf-8").send(buildRobotsTxt(ADMIN_PATH));
+});
+
+app.get("/sitemap.xml", async (req, res, next) => {
+  try {
+    const products = await store.getProducts({});
+    res.type("application/xml; charset=utf-8").send(buildSitemapXml(products));
+  } catch (err) {
+    next(err);
+  }
+});
+
+app.get("/mahsulot/:id", async (req, res, next) => {
+  try {
+    const [settings, products] = await Promise.all([
+      store.getSettings(),
+      store.getProducts({})
+    ]);
+    const product = products.find((p) => p.id === req.params.id);
+    if (!product) {
+      res.setHeader("X-Robots-Tag", "noindex, nofollow");
+      return res.status(404).type("html").send(
+        '<!DOCTYPE html><html lang="uz"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><title>Topilmadi | GEO-MARKET.UZ</title></head><body style="font-family:Arial,sans-serif;padding:40px;text-align:center;"><h1>Uskuna topilmadi</h1><p><a href="/">GEO-MARKET.UZ bosh sahifasiga qaytish</a></p></body></html>'
+      );
+    }
+    const related = products
+      .filter((p) => p.id !== product.id && p.category === product.category)
+      .slice(0, 4);
+    res.setHeader("Cache-Control", "no-cache");
+    return res.type("html").send(renderProductPage({ product, related, settings }));
+  } catch (err) {
+    next(err);
+  }
+});
+
+app.get("/index.html", (req, res) => {
+  res.redirect(301, "/");
+});
+
+app.get("/", async (req, res, next) => {
+  try {
+    const [settings, products] = await Promise.all([
+      store.getSettings(),
+      store.getProducts({})
+    ]);
+    const html = INDEX_HTML_TEMPLATE
+      .replace("<!--__SEO_SSR_JSONLD__-->", buildHomeJsonLd(products, settings))
+      .replace("<!--__SEO_SSR_PRODUCTS__-->", renderSsrProducts(products));
+    res.setHeader("Cache-Control", "no-cache");
+    res.type("html").send(html);
+  } catch (err) {
+    next(err);
+  }
 });
 
 // Error handler

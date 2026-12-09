@@ -306,7 +306,7 @@
           <div class="product-body">
             <div>
               <div class="product-brand">${esc(p.brand)}</div>
-              <h3 class="product-title">${esc(title)}</h3>
+              <h3 class="product-title"><a href="/mahsulot/${encodeURIComponent(p.id)}">${esc(title)}</a></h3>
               <p class="product-desc">${esc(desc)}</p>
               ${specPills ? `<div class="spec-pills">${specPills}</div>` : ""}
             </div>
@@ -414,6 +414,17 @@
 
   async function bootstrap() {
     document.getElementById("year").textContent = new Date().getFullYear();
+    const params = new URLSearchParams(window.location.search);
+    const qParam = params.get("q");
+    const catParam = params.get("cat");
+    if (qParam) {
+      state.search = qParam;
+      const searchEl = document.getElementById("search-input");
+      if (searchEl) searchEl.value = qParam;
+    }
+    if (catParam) {
+      state.activeCategory = catParam;
+    }
     renderCart();
     renderHero();
 
