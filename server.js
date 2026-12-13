@@ -408,8 +408,12 @@ app.get("/index.html", (req, res) => {
   res.redirect(301, "/");
 });
 
-app.get("/:lang(ru|en|tr|zh)", (req, res) => res.redirect(301, `/${req.params.lang}/`));
-app.get("/:lang(ru|en|tr|zh)/", (req, res, next) => handleHomePage(req, res, next, req.params.lang));
+app.get(["/:lang(ru|en|tr|zh)", "/:lang(ru|en|tr|zh)/"], (req, res, next) => {
+  if (!req.path.endsWith("/")) {
+    return res.redirect(301, `/${req.params.lang}/`);
+  }
+  return handleHomePage(req, res, next, req.params.lang);
+});
 app.get("/", (req, res, next) => handleHomePage(req, res, next, "uz"));
 
 // Error handler
