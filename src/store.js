@@ -168,6 +168,10 @@ async function initPostgres() {
     "UPDATE gm_settings SET value = value || '{\"brandName\":\"GEO-MARKET.UZ\",\"heroBadge\":\"GEO-MARKET.UZ • RASMIY KATALOG & 24/7 SERVIS\"}'::jsonb WHERE key = 'site' AND (value->>'brandName' = 'GEOMARKET.UZ' OR value->>'brandName' = 'GEOMARKET')"
   );
 
+  await pool.query(
+    "UPDATE gm_settings SET value = jsonb_set(value, '{email}', '\"\"'::jsonb) WHERE key = 'site' AND value->>'email' = 'info@geo-market.uz'"
+  );
+
   const { rows: leadCount } = await pool.query("SELECT COUNT(*)::int AS cnt FROM gm_leads");
   if (leadCount[0].cnt === 0) {
     for (const l of DEFAULT_LEADS) {
@@ -218,6 +222,9 @@ function initJson() {
       ...DEFAULT_PRODUCTS.map((p) => ({ ...p, createdAt: new Date().toISOString() }))
     ];
     db.botCatalogSynced = true;
+    writeJsonDb(db);
+  } else if (db.settings && db.settings.email === "info@geo-market.uz") {
+    db.settings.email = "";
     writeJsonDb(db);
   }
 }

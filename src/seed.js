@@ -4,7 +4,7 @@ const DEFAULT_SETTINGS = {
   phone: "+998 94 973-12-29",
   telegram: "https://t.me/Salohiddingeo1",
   botUrl: "https://t.me/geomarketuz_bot",
-  email: "info@geo-market.uz",
+  email: "",
   address: "O'zbekiston bo'ylab yetkazib berish • 24/7 aloqa",
   usdRate: 12850,
   heroBadge: "GEO-MARKET.UZ • RASMIY KATALOG & 24/7 SERVIS",
