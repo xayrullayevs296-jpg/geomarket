@@ -5,8 +5,8 @@ const store = require("./src/store");
 const {
   buildRobotsTxt,
   buildSitemapXml,
-  buildHomeJsonLd,
-  renderSsrProducts,
+  renderHomePage,
+  renderCategoryPage,
   renderProductPage
 } = require("./src/seo");
 const {
@@ -321,7 +321,15 @@ app.get("/sitemap.xml", async (req, res, next) => {
   }
 });
 
-app.get("/mahsulot/:id", async (req, res, next) => {
+// Optional IndexNow key verification file via INDEXNOW_KEY env var
+const INDEXNOW_KEY = String(process.env.INDEXNOW_KEY || "").trim();
+if (/^[a-zA-Z0-9-]{8,128}$/.test(INDEXNOW_KEY)) {
+  app.get(`/${INDEXNOW_KEY}.txt`, (req, res) => {
+    res.type("text/plain; charset=utf-8").send(INDEXNOW_KEY);
+  });
+}
+
+async function handleProductPage(req, res, next, lang = "uz") {
   try {
     const [settings, products] = await Promise.all([
       store.getSettings(),
@@ -338,31 +346,71 @@ app.get("/mahsulot/:id", async (req, res, next) => {
       .filter((p) => p.id !== product.id && p.category === product.category)
       .slice(0, 4);
     res.setHeader("Cache-Control", "no-cache");
-    return res.type("html").send(renderProductPage({ product, related, settings }));
+    return res.type("html").send(renderProductPage({ lang, product, related, settings }));
   } catch (err) {
     next(err);
   }
-});
+}
 
-app.get("/index.html", (req, res) => {
-  res.redirect(301, "/");
-});
-
-app.get("/", async (req, res, next) => {
+async function handleCategoryPage(req, res, next, lang = "uz") {
   try {
     const [settings, products] = await Promise.all([
       store.getSettings(),
       store.getProducts({})
     ]);
-    const html = INDEX_HTML_TEMPLATE
-      .replace("<!--__SEO_SSR_JSONLD__-->", buildHomeJsonLd(products, settings))
-      .replace("<!--__SEO_SSR_PRODUCTS__-->", renderSsrProducts(products));
+    const html = renderCategoryPage({ slug: req.params.slug, lang, products, settings });
+    if (!html) {
+      res.setHeader("X-Robots-Tag", "noindex, nofollow");
+      return res.status(404).type("text").send("Not Found");
+    }
+    res.setHeader("Cache-Control", "no-cache");
+    return res.type("html").send(html);
+  } catch (err) {
+    next(err);
+  }
+}
+
+async function handleHomePage(req, res, next, lang = "uz") {
+  try {
+    const [settings, products] = await Promise.all([
+      store.getSettings(),
+      store.getProducts({})
+    ]);
+    const html = renderHomePage({
+      lang,
+      products,
+      settings,
+      templateHtml: INDEX_HTML_TEMPLATE
+    });
     res.setHeader("Cache-Control", "no-cache");
     res.type("html").send(html);
   } catch (err) {
     next(err);
   }
+}
+
+app.get("/uz", (req, res) => res.redirect(301, "/"));
+app.get("/uz/", (req, res) => res.redirect(301, "/"));
+app.get("/uz/uskunalar/:slug", (req, res) => res.redirect(301, `/uskunalar/${encodeURIComponent(req.params.slug)}`));
+app.get("/uz/mahsulot/:id", (req, res) => res.redirect(301, `/mahsulot/${encodeURIComponent(req.params.id)}`));
+
+app.get("/uskunalar/:slug", (req, res, next) => handleCategoryPage(req, res, next, "uz"));
+app.get("/:lang(ru|en|tr|zh)/uskunalar/:slug", (req, res, next) =>
+  handleCategoryPage(req, res, next, req.params.lang)
+);
+
+app.get("/mahsulot/:id", (req, res, next) => handleProductPage(req, res, next, "uz"));
+app.get("/:lang(ru|en|tr|zh)/mahsulot/:id", (req, res, next) =>
+  handleProductPage(req, res, next, req.params.lang)
+);
+
+app.get("/index.html", (req, res) => {
+  res.redirect(301, "/");
 });
+
+app.get("/:lang(ru|en|tr|zh)", (req, res) => res.redirect(301, `/${req.params.lang}/`));
+app.get("/:lang(ru|en|tr|zh)/", (req, res, next) => handleHomePage(req, res, next, req.params.lang));
+app.get("/", (req, res, next) => handleHomePage(req, res, next, "uz"));
 
 // Error handler
 app.use((err, req, res, next) => {

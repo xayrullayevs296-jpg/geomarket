@@ -21,6 +21,16 @@ services:
         fromDatabase:
           name: geomarket-db
           property: connectionString
+      - key: SITE_URL
+        value: https://geo-market.uz
+      - key: YANDEX_VERIFICATION
+        sync: false
+      - key: BING_VERIFICATION
+        sync: false
+      - key: YANDEX_METRIKA_ID
+        sync: false
+      - key: INDEXNOW_KEY
+        sync: false
 
 databases:
   - name: geomarket-db
