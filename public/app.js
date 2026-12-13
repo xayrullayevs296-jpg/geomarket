@@ -5,8 +5,11 @@
   const CATEGORY_LABELS = I18N.CATEGORY_LABELS || {};
   const PRODUCT_TRANS = I18N.PRODUCTS || {};
 
+  const PATH_LANG_MATCH = window.location.pathname.match(/^\/(uz|ru|en|tr|zh)(?:\/|$)/i);
+  const URL_LANG = PATH_LANG_MATCH ? PATH_LANG_MATCH[1].toLowerCase() : "uz";
+
   const state = {
-    lang: localStorage.getItem("gm_lang") || "uz",
+    lang: UI[URL_LANG] ? URL_LANG : "uz",
     settings: null,
     products: [],
     activeCategory: "all",
@@ -16,10 +19,15 @@
     slideIdx: 0
   };
 
-  if (!UI[state.lang]) state.lang = "uz";
+  localStorage.setItem("gm_lang", state.lang);
 
   function tr(key) {
     return (UI[state.lang] && UI[state.lang][key]) || (UI.uz && UI.uz[key]) || key;
+  }
+
+  function productHref(id) {
+    const prefix = state.lang === "uz" ? "" : `/${state.lang}`;
+    return `${prefix}/mahsulot/${encodeURIComponent(id)}`;
   }
 
   function esc(str) {
@@ -210,7 +218,13 @@
     document.getElementById("contact-phone").textContent = s.phone || "";
     document.getElementById("contact-phone-link").href = telHref;
     document.getElementById("dock-phone").href = telHref;
-    document.getElementById("contact-email").textContent = s.email || "";
+    const emailRow = document.getElementById("contact-email-row");
+    const emailEl = document.getElementById("contact-email");
+    const cleanEmail = String(s.email || "").trim();
+    if (emailEl && emailRow) {
+      emailEl.textContent = cleanEmail;
+      emailRow.style.display = cleanEmail ? "" : "none";
+    }
     const tg = document.getElementById("contact-telegram");
     tg.href = s.telegram || "#";
     tg.textContent = (s.telegram || "").replace("https://t.me/", "@") || "@Salohiddingeo1";
@@ -306,7 +320,7 @@
           <div class="product-body">
             <div>
               <div class="product-brand">${esc(p.brand)}</div>
-              <h3 class="product-title"><a href="/mahsulot/${encodeURIComponent(p.id)}">${esc(title)}</a></h3>
+              <h3 class="product-title"><a href="${productHref(p.id)}">${esc(title)}</a></h3>
               <p class="product-desc">${esc(desc)}</p>
               ${specPills ? `<div class="spec-pills">${specPills}</div>` : ""}
             </div>
@@ -465,9 +479,12 @@
   // Events
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      state.lang = btn.dataset.lang;
-      localStorage.setItem("gm_lang", state.lang);
-      applyLanguage();
+      const nextLang = btn.dataset.lang;
+      if (!UI[nextLang]) return;
+      localStorage.setItem("gm_lang", nextLang);
+      const targetPrefix = nextLang === "uz" ? "/" : `/${nextLang}/`;
+      const hash = window.location.hash || "";
+      window.location.href = targetPrefix + window.location.search + hash;
     });
   });
 

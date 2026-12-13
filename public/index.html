@@ -3,28 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GEO-MARKET.UZ | GeoMarket — APEKS GNSS · Geodezik va O'lchov Uskunalari</title>
-  <meta name="description" content="GeoMarket (GEO-MARKET.UZ) — O'zbekistonda APEKS GNSS RTK priyomniklari, Android taxeometrlar, 3D SLAM lazer skanerlar, nivelirlar, eholotlar va geodezik aksessuarlar rasmiy do'koni." />
-  <meta name="keywords" content="geomarket, geo-market, geo-market.uz, geomarket.uz, geomarket uz, APEKS GNSS, GNSS RTK, taxeometr, 3D SLAM skaner, nivelir, geodeziya uskunalari, O'zbekiston" />
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-  <meta name="google-site-verification" content="BJUZRpQ63aw8L3LS3qFprs1FbmbCV22AWFKuhf78yxk" />
-  <link rel="canonical" href="https://geo-market.uz/" />
-  <link rel="alternate" hreflang="uz" href="https://geo-market.uz/" />
-  <link rel="alternate" hreflang="x-default" href="https://geo-market.uz/" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <meta property="og:type" content="website" />
-  <meta property="og:locale" content="uz_UZ" />
-  <meta property="og:title" content="GEO-MARKET.UZ | GeoMarket — APEKS GNSS · Geodezik va O'lchov Uskunalari" />
-  <meta property="og:description" content="GeoMarket (GEO-MARKET.UZ) — O'zbekistonda APEKS GNSS RTK, Android taxeometrlar, 3D SLAM skanerlar, nivelirlar va geodezik aksessuarlar rasmiy do'koni." />
-  <meta property="og:url" content="https://geo-market.uz/" />
-  <meta property="og:site_name" content="GEO-MARKET.UZ (GeoMarket)" />
-  <meta property="og:image" content="https://geo-market.uz/images/bot/gnss_apeks_ap80_banner.jpg" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="GEO-MARKET.UZ | GeoMarket — APEKS GNSS · Geodezik Uskunalar" />
-  <meta name="twitter:description" content="GeoMarket (GEO-MARKET.UZ) — O'zbekistonda GNSS RTK, taxeometr, 3D SLAM skaner va geodezik uskunalar." />
-  <meta name="twitter:image" content="https://geo-market.uz/images/bot/gnss_apeks_ap80_banner.jpg" />
-  <!--__SEO_SSR_JSONLD__-->
-  <link rel="stylesheet" href="/styles.css?v=8" />
+  <!--__SEO_HEAD_META__-->
+  <link rel="stylesheet" href="/styles.css?v=9" />
 </head>
 <body>
   <!-- Fixed Black Header (APEKS Style) -->
@@ -83,7 +63,7 @@
 
   <!-- Section 1: Hero Banner Slider (APEKS Style) -->
   <section id="top" class="hero-slider">
-    <div id="hero-slides" class="container"></div>
+    <div id="hero-slides" class="container"><!--__SEO_SSR_HERO__--></div>
     <div class="hero-controls">
       <button id="hero-prev" type="button" class="hero-arrow" aria-label="Oldingi">←</button>
       <div id="hero-dots" class="hero-dots"></div>
@@ -241,6 +221,9 @@
     </div>
   </section>
 
+  <!-- Section 6B: Crawlable Categories, Languages & FAQ (SSR) -->
+  <!--__SEO_SSR_DIRECTORY__-->
+
   <!-- Section 7: APEKS Dark Navy-Teal Footer + Inline Quote Form -->
   <footer id="order" class="apeks-footer">
     <div class="container footer-grid">
@@ -250,7 +233,7 @@
           <li><strong>Tel:</strong> <a id="contact-phone-link" href="tel:+998949731229" style="color:#96ffb1;"><span id="contact-phone">+998 94 973-12-29</span></a></li>
           <li><strong>Telegram:</strong> <a id="contact-telegram" href="https://t.me/Salohiddingeo1" target="_blank" rel="noopener">@Salohiddingeo1</a></li>
           <li><strong>Bot:</strong> <a id="contact-bot" href="https://t.me/geomarketuz_bot" target="_blank" rel="noopener">@geomarketuz_bot</a></li>
-          <li><strong>Email:</strong> <span id="contact-email">info@geo-market.uz</span></li>
+          <li id="contact-email-row" style="display:none;"><strong>Email:</strong> <span id="contact-email"></span></li>
           <li><span id="contact-address" data-i18n="addressText">O'zbekiston bo'ylab yetkazib berish • 24/7 aloqa</span></li>
         </ul>
       </div>
@@ -345,8 +328,8 @@
 
   <div id="toast" class="toast"></div>
 
-  <script src="/icons.js?v=8"></script>
-  <script src="/i18n.js?v=8"></script>
-  <script src="/app.js?v=8"></script>
+  <script src="/icons.js?v=9"></script>
+  <script src="/i18n.js?v=9"></script>
+  <script src="/app.js?v=9"></script>
 </body>
 </html>

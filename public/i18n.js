@@ -10,8 +10,8 @@
       navInquiry: "SO'ROV",
       heroBtnCatalog: "Batafsil ko'rish",
       heroBtnInquiry: "Narx so'rash",
-      prodDisplayTitle: "MAHSULOTLAR <span>KATALOGI</span>",
-      prodDisplaySub: "Innovatsion geodezik va o'lchov uskunalarining O'zbekistondagi ishonchli yetkazib beruvchisi",
+      prodDisplayTitle: "GPS, GNSS RTK, TAXEOMETR, NIVELIR, 3D SKANER <span>VA LIDAR DRON KATALOGI</span>",
+      prodDisplaySub: "Geodeziya va geodezistlar uchun O'zbekistonda APEKS GNSS RTK, GPS priyomniklar, taxeometrlar, nivelirlar, 3D skaner va LiDAR dron yechimlari.",
       searchPh: "Model, brend yoki toifa bo'yicha qidirish...",
       allCat: "Barchasi",
       foundSuffix: "ta uskuna",
@@ -85,8 +85,8 @@
       navInquiry: "ЗАПРОС",
       heroBtnCatalog: "Смотреть модель",
       heroBtnInquiry: "Узнать цену",
-      prodDisplayTitle: "КАТАЛОГ <span>ОБОРУДОВАНИЯ</span>",
-      prodDisplaySub: "Надежный поставщик инновационных геодезических и измерительных приборов в Узбекистане",
+      prodDisplayTitle: "GPS, GNSS RTK, ТАХЕОМЕТРЫ, НИВЕЛИРЫ, 3D СКАНЕРЫ <span>И ЛИДАР ДРОНЫ</span>",
+      prodDisplaySub: "Геодезическое оборудование в Узбекистане для геодезистов: GPS / GNSS приёмники APEKS, тахеометры, нивелиры, 3D сканеры, LiDAR и дроны.",
       searchPh: "Поиск по модели, бренду или разделу...",
       allCat: "Все разделы",
       foundSuffix: "позиций",
@@ -160,8 +160,8 @@
       navInquiry: "INQUIRY",
       heroBtnCatalog: "Explore Model",
       heroBtnInquiry: "Get Quote",
-      prodDisplayTitle: "PRODUCT <span>DISPLAY</span>",
-      prodDisplaySub: "A reliable supplier of precision geospatial surveying, mapping, and metrology instruments in Uzbekistan",
+      prodDisplayTitle: "GPS, GNSS RTK, TOTAL STATIONS, LEVELS, 3D SCANNERS <span>&amp; LIDAR DRONES</span>",
+      prodDisplaySub: "Precision surveying equipment for geodesy in Uzbekistan: APEKS GPS / GNSS RTK receivers, total stations, optical levels, 3D SLAM scanners, and UAV LiDAR drones.",
       searchPh: "Search by model, brand, or category...",
       allCat: "All Categories",
       foundSuffix: "instruments",
@@ -235,8 +235,8 @@
       navInquiry: "TEKLİF",
       heroBtnCatalog: "Modeli İncele",
       heroBtnInquiry: "Fiyat Sor",
-      prodDisplayTitle: "ÜRÜN <span>KATALOĞU</span>",
-      prodDisplaySub: "Özbekistan'da yüksek hassasiyetli jeodezi, harita ve ölçüm ekipmanlarının güvenilir tedarikçisi",
+      prodDisplayTitle: "GPS, GNSS RTK, TOTAL STATION, NİVO, 3D TARAYICI <span>VE LIDAR DRONE KATALOĞU</span>",
+      prodDisplaySub: "Özbekistan'da harita ve jeodezi uzmanları için APEKS GNSS RTK, GPS alıcıları, total station, nivo, 3D lazer tarayıcı ve LiDAR drone çözümleri.",
       searchPh: "Model, marka veya kategoriye göre ara...",
       allCat: "Tümü",
       foundSuffix: "ürün bulundu",
@@ -310,8 +310,8 @@
       navInquiry: "立即询价",
       heroBtnCatalog: "查看产品",
       heroBtnInquiry: "获取报价",
-      prodDisplayTitle: "产品 <span>展示</span>",
-      prodDisplaySub: "乌兹别克斯坦值得信赖的高精度 GNSS RTK、全站仪与三维测绘装备供应商",
+      prodDisplayTitle: "GPS、GNSS RTK、全站仪、水准仪、三维扫描仪 <span>与无人机激光雷达</span>",
+      prodDisplaySub: "乌兹别克斯坦专业测绘与地理空间装备：APEKS GPS / GNSS RTK 接收机、全站仪、水准仪、3D SLAM 激光扫描仪及无人机 LiDAR 系统。",
       searchPh: "按型号、品牌或分类搜索...",
       allCat: "全部产品",
       foundSuffix: "款设备",
@@ -1620,10 +1620,14 @@
     }
   };
 
-  global.GM_I18N = {
+  const exported = {
     UI,
     CATEGORY_LABELS,
     HERO_SLIDES,
     PRODUCTS
   };
-})(window);
+  global.GM_I18N = exported;
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = exported;
+  }
+})(typeof window !== "undefined" ? window : globalThis);
