@@ -531,18 +531,24 @@ function buildVerificationAndAnalytics() {
   const tags = [
     `<meta name="google-site-verification" content="BJUZRpQ63aw8L3LS3qFprs1FbmbCV22AWFKuhf78yxk" />`
   ];
-  const yandexVerif = String(process.env.YANDEX_VERIFICATION || "").trim();
+  const rawYv = String(process.env.YANDEX_VERIFICATION || "").trim();
+  const yvMatch = rawYv.match(/content=["']([a-zA-Z0-9_-]{8,128})["']/i);
+  const yandexVerif = yvMatch ? yvMatch[1] : rawYv;
   if (/^[a-zA-Z0-9_-]{8,128}$/.test(yandexVerif)) {
     tags.push(`<meta name="yandex-verification" content="${escHtml(yandexVerif)}" />`);
   }
-  const bingVerif = String(process.env.BING_VERIFICATION || "").trim();
+  const rawBv = String(process.env.BING_VERIFICATION || "").trim();
+  const bvMatch = rawBv.match(/content=["']([a-zA-Z0-9_-]{8,128})["']/i);
+  const bingVerif = bvMatch ? bvMatch[1] : rawBv;
   if (/^[a-zA-Z0-9_-]{8,128}$/.test(bingVerif)) {
     tags.push(`<meta name="msvalidate.01" content="${escHtml(bingVerif)}" />`);
   }
   const metrikaRaw = String(process.env.YANDEX_METRIKA_ID || "").trim();
-  if (/^\d{5,12}$/.test(metrikaRaw)) {
-    tags.push(`<script type="text/javascript">(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(${metrikaRaw},"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>`);
-    tags.push(`<noscript><div><img src="https://mc.yandex.ru/watch/${metrikaRaw}" style="position:absolute; left:-9999px;" alt="" /></div></noscript>`);
+  const ymMatch = metrikaRaw.match(/(?:^|ym\(|watch\/)(\d{5,12})\b/);
+  if (ymMatch) {
+    const metrikaId = ymMatch[1];
+    tags.push(`<script type="text/javascript">(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(${metrikaId},"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>`);
+    tags.push(`<noscript><div><img src="https://mc.yandex.ru/watch/${metrikaId}" style="position:absolute; left:-9999px;" alt="" /></div></noscript>`);
   }
   return tags.join("\n  ");
 }
