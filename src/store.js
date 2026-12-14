@@ -44,6 +44,34 @@ function writeJsonDb(data) {
   fs.renameSync(tmp, DB_FILE);
 }
 
+async function upsertCatalogProductsPg() {
+  for (const p of DEFAULT_PRODUCTS) {
+    await pool.query(
+      `INSERT INTO gm_products
+       (id, name, brand, category, price_usd, status, featured, icon, image_url, short_desc, specs, meta)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11::jsonb,$12::jsonb)
+       ON CONFLICT (id) DO UPDATE SET
+         name=EXCLUDED.name, brand=EXCLUDED.brand, category=EXCLUDED.category,
+         icon=EXCLUDED.icon, image_url=EXCLUDED.image_url,
+         short_desc=EXCLUDED.short_desc, specs=EXCLUDED.specs, meta=EXCLUDED.meta`,
+      [
+        p.id,
+        p.name,
+        p.brand,
+        p.category,
+        p.priceUsd,
+        p.status,
+        p.featured,
+        p.icon,
+        p.imageUrl || "",
+        p.shortDesc,
+        JSON.stringify(p.specs || []),
+        JSON.stringify(p.meta || {})
+      ]
+    );
+  }
+}
+
 async function initPostgres() {
   const connStr = process.env.DATABASE_URL;
   const isLocal =
@@ -128,34 +156,21 @@ async function initPostgres() {
     // Replace initial generic placeholder products (prd-*) if present, keep any custom admin products
     await pool.query("DELETE FROM gm_products WHERE id LIKE 'prd-%'");
 
-    for (const p of DEFAULT_PRODUCTS) {
-      await pool.query(
-        `INSERT INTO gm_products
-         (id, name, brand, category, price_usd, status, featured, icon, image_url, short_desc, specs, meta)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11::jsonb,$12::jsonb)
-         ON CONFLICT (id) DO UPDATE SET
-           name=EXCLUDED.name, brand=EXCLUDED.brand, category=EXCLUDED.category,
-           icon=EXCLUDED.icon, image_url=EXCLUDED.image_url,
-           short_desc=EXCLUDED.short_desc, specs=EXCLUDED.specs, meta=EXCLUDED.meta`,
-        [
-          p.id,
-          p.name,
-          p.brand,
-          p.category,
-          p.priceUsd,
-          p.status,
-          p.featured,
-          p.icon,
-          p.imageUrl || "",
-          p.shortDesc,
-          JSON.stringify(p.specs || []),
-          JSON.stringify(p.meta || {})
-        ]
-      );
-    }
+    await upsertCatalogProductsPg();
 
     await pool.query(
       "INSERT INTO gm_settings (key, value) VALUES ('bot_catalog_v1', $1::jsonb)",
+      [JSON.stringify({ syncedAt: new Date().toISOString(), count: DEFAULT_PRODUCTS.length })]
+    );
+  }
+
+  const { rows: pdfSyncRows } = await pool.query(
+    "SELECT value FROM gm_settings WHERE key = 'bot_catalog_v2_pdf'"
+  );
+  if (pdfSyncRows.length === 0) {
+    await upsertCatalogProductsPg();
+    await pool.query(
+      "INSERT INTO gm_settings (key, value) VALUES ('bot_catalog_v2_pdf', $1::jsonb) ON CONFLICT (key) DO UPDATE SET value = $1::jsonb",
       [JSON.stringify({ syncedAt: new Date().toISOString(), count: DEFAULT_PRODUCTS.length })]
     );
   }
@@ -209,23 +224,45 @@ function initJson() {
         }
       ],
       botCatalogSynced: true,
+      botCatalogPdfV2Synced: true,
       settings: { ...DEFAULT_SETTINGS },
       products: DEFAULT_PRODUCTS.map((p) => ({ ...p, createdAt: new Date().toISOString() })),
       leads: DEFAULT_LEADS.map((l) => ({ ...l }))
     };
     writeJsonDb(db);
-  } else if (!db.botCatalogSynced) {
-    const customProducts = (db.products || []).filter((p) => !String(p.id).startsWith("prd-"));
-    db.settings = { ...DEFAULT_SETTINGS };
-    db.products = [
-      ...customProducts,
-      ...DEFAULT_PRODUCTS.map((p) => ({ ...p, createdAt: new Date().toISOString() }))
-    ];
-    db.botCatalogSynced = true;
-    writeJsonDb(db);
-  } else if (db.settings && db.settings.email === "info@geo-market.uz") {
-    db.settings.email = "";
-    writeJsonDb(db);
+  } else {
+    let changed = false;
+    if (!db.botCatalogSynced) {
+      const customProducts = (db.products || []).filter((p) => !String(p.id).startsWith("prd-"));
+      db.settings = { ...DEFAULT_SETTINGS };
+      db.products = [
+        ...customProducts,
+        ...DEFAULT_PRODUCTS.map((p) => ({ ...p, createdAt: new Date().toISOString() }))
+      ];
+      db.botCatalogSynced = true;
+      changed = true;
+    }
+    if (!db.botCatalogPdfV2Synced) {
+      const byId = new Map((db.products || []).map((p) => [p.id, p]));
+      for (const seedProd of DEFAULT_PRODUCTS) {
+        const existing = byId.get(seedProd.id);
+        byId.set(seedProd.id, {
+          ...seedProd,
+          priceUsd: existing ? existing.priceUsd : seedProd.priceUsd,
+          status: existing ? existing.status : seedProd.status,
+          featured: existing ? existing.featured : seedProd.featured,
+          createdAt: existing?.createdAt || new Date().toISOString()
+        });
+      }
+      db.products = Array.from(byId.values());
+      db.botCatalogPdfV2Synced = true;
+      changed = true;
+    }
+    if (db.settings && db.settings.email === "info@geo-market.uz") {
+      db.settings.email = "";
+      changed = true;
+    }
+    if (changed) writeJsonDb(db);
   }
 }
 

@@ -27,28 +27,28 @@ const DEFAULT_PRODUCTS = [
     imageUrl: "/images/bot/apeks_am02.jpg",
     shortDesc: "Dala sharoiti uchun kuchaytirilgan 2\" topo-geodezik elektron taxeometr (1000m prizmasiz).",
     specs: [
-      "Burchak aniqligi: 2\" (Absolute Encoding tizimi)",
-      "Prizmasiz masofa: 1 000 metr (±3mm + 2ppm)",
+      "Burchak aniqligi: 2\" (Absolute Encoding, 1\"/5\"/10\" diskretlik)",
+      "Prizmasiz masofa: 1 000 metr (±3mm + 2ppm, ~1.5 s)",
       "Prizmaga masofa: 5 000 metr (±2mm + 2ppm)",
-      "Kuzatuv trubasi: 30x kattalashtirish, 45 mm linza",
-      "Displey: Ikki tomonlama 2.8\" rangli TFT ekran",
-      "Xotira va aloqa: 20 000 nuqta, SD-karta, USB, Bluetooth",
-      "Akkumulyator: 2x 3000 mA·soat (16 soat ish), IP55"
+      "Kuzatuv trubasi: 30x kattalashtirish, min fokus 1.5 m, lazer sentrir",
+      "Displey va kompensator: Ikki tomonlama 2.8\" TFT, Dual-Axis ±3\"",
+      "Xotira va aloqa: ~20 000 nuqta, SD, RS232, Micro USB / 8 GB OTG, Bluetooth",
+      "Akkumulyator: 2x 7.4V 3000 mA·soat (16 soat ish), IP55, 5.6 kg"
     ],
     meta: {
       nameRu: "APEKS AM02",
       categoryRu: "Тахеометры",
       shortDescRu: "Профессиональный электронный тахеометр 2\" с безотражательной дальностью 1 000 м.",
       specsRu: [
-        "Угловая точность: 2\" (абсолютное кодирование)",
-        "Без отражателя: 1 000 м (±3 мм + 2 ppm)",
+        "Угловая точность: 2\" (абсолютное кодирование, 1\"/5\"/10\")",
+        "Без отражателя: 1 000 м (±3 мм + 2 ppm, ~1.5 с)",
         "На призму: до 5 000 м (±2 мм + 2 ppm)",
-        "Зрительная труба: 30x увеличение, объектив 45 мм",
-        "Дисплей: Двусторонний цветной TFT 2.8\"",
-        "Интерфейсы: 20 000 точек, SD, USB, Bluetooth",
-        "Питание: 2 АКБ 3000 мА·ч (до 16 ч), IP55"
+        "Зрительная труба: 30x увеличение, мин. фокус 1.5 м, лазерный отвес",
+        "Дисплей и компенсатор: Двусторонний TFT 2.8\", Dual-Axis ±3\"",
+        "Интерфейсы: ~20 000 точек, SD, RS232, Micro USB / 8 ГБ OTG, Bluetooth",
+        "Питание: 2 АКБ 7.4В 3000 мА·ч (до 16 ч), IP55, 5.6 кг"
       ],
-      analysisUz: "Prizma qo'yib bo'lmaydigan nuqtalarni 1000 metrgacha 0.5 soniyada olish va ApekSurv orqali DXF/DWG loyihalar bilan bevosita razbivka qilish imkonini beradi.",
+      analysisUz: "Prizma qo'yib bo'lmaydigan nuqtalarni 1000 metrgacha ~1.5 soniyada olish va ApekSurv orqali DXF/DWG loyihalar bilan bevosita razbivka qilish imkonini beradi.",
       analysisRu: "Идеальный баланс между безотражательной дальностью 1000 м и автономностью. Поддержка DXF/DWG чертежей через ApekSurv исключает ручные ошибки.",
       gallery: ["/images/bot/apeks_am02.jpg"]
     }
@@ -63,30 +63,34 @@ const DEFAULT_PRODUCTS = [
     featured: true,
     icon: "total_station",
     imageUrl: "/images/bot/apeks_am02i_android.jpg",
-    shortDesc: "Android OS va sensorli grafik CAD ekranga ega Smart-taxeometr (tashqi kontroller shart emas).",
+    shortDesc: "Android 14 OS, 8 MP vizual kamera va ikki tomonlama 6\" sensorli CAD ekranga ega Smart-taxeometr.",
     specs: [
-      "Platforma: Android OS, sensorli rangli grafik ekran",
-      "Burchak aniqligi: 2\" (Absolute Encoding, 0.1\" diskretlik)",
-      "Prizmasiz masofa: 1 000 metr • Prizmaga: 4 000 metr",
-      "CAD qo'llab-quvvatlash: DXF, DWG, LandXML, SHP qatlamlari",
-      "Aloqa: Wi-Fi, Bluetooth 4.2, USB Type-C OTG",
-      "Himoya: IP65 sanoat standarti"
+      "Platforma: Android 14 OS (MT6769, 4 GB RAM + 64 GB ROM), 8 MP kamera",
+      "Displey: Ikki tomonlama 6\" (1280×720) sensorli ekran",
+      "Burchak aniqligi: 2\" (Absolute Encoding, 1\" diskretlik), Dual-Axis ±4'",
+      "Masofa: Prizmasiz 1 000 m (±3mm+2ppm) • Plenka 2 000 m • Prizma 4 000 m",
+      "Aloqa: 4G Nano-SIM, Dual-Band Wi-Fi (2.4/5 GHz), Bluetooth 5.0 BLE, Type-C",
+      "Quvvat & Himoya: 2x 7.2V 7000 mA·soat (10 soat), IP55, 5.86 kg (-20°C..+50°C)"
     ],
     meta: {
       nameRu: "APEKS AM02i Android",
       categoryRu: "Тахеометры",
-      shortDescRu: "Интеллектуальный тахеометр на базе ОС Android с прямой поддержкой DXF/DWG чертежей.",
+      shortDescRu: "Интеллектуальный тахеометр на Android 14 с камерой 8 МП и двумя сенсорными экранами 6\".",
       specsRu: [
-        "Платформа: ОС Android, цветной сенсорный экран",
-        "Угловая точность: 2\" (дискретность 0.1\")",
-        "Без отражателя: 1 000 м • На призму: 4 000 м",
-        "Работа с CAD: Прямая загрузка DXF, DWG, SHP",
-        "Связь: Wi-Fi, Bluetooth, Type-C USB OTG",
-        "Защита: IP65, от -20°C до +50°C"
+        "Платформа: Android 14 OS (MT6769, 4/64 ГБ), камера 8 МП",
+        "Дисплей: Двусторонний сенсорный 6\" (1280×720)",
+        "Угловая точность: 2\" (дискретность 1\"), компенсатор Dual-Axis ±4'",
+        "Дальность: Без отражателя 1 000 м • Пленка 2 000 м • Призма 4 000 м",
+        "Связь: 4G Nano-SIM, Wi-Fi 2.4/5 ГГц, Bluetooth 5.0 BLE, Type-C, USB 2.0",
+        "Питание и защита: 2x 7.2В 7000 мА·ч (10 ч), IP55, 5.86 кг (-20°C..+50°C)"
       ],
-      analysisUz: "Loyiha chizmasi to'g'ridan-to'g'ri taxeometr ekranida qatlam-qatlam ochiladi — ekranga teginib sekund ichida razbivkaga o'tiladi.",
-      analysisRu: "Исключает цепочку «прибор — кабель — контроллер». Чертеж открывается сразу на экране прибора.",
-      gallery: ["/images/bot/apeks_am02i_android.jpg"]
+      analysisUz: "Loyiha chizmasi to'g'ridan-to'g'ri taxeometrning 6\" ekranida ochiladi, 8 MP vizual kamera esa mo'ljalga olish va nazoratni keskin tezlashtiradi.",
+      analysisRu: "Исключает цепочку «прибор — кабель — контроллер». Чертеж открывается на 6\" экране, а 8 МП камера ускоряет наведение.",
+      gallery: [
+        "/images/bot/apeks_am02i_android.jpg",
+        "/images/bot/apeks_am02i_2.jpg",
+        "/images/bot/apeks_am02i_3.jpg"
+      ]
     }
   },
 
@@ -139,10 +143,10 @@ const DEFAULT_PRODUCTS = [
     imageUrl: "/images/bot/gnss_apeks_max5.png",
     shortDesc: "25 km radio (5W UHF + LoRa) baza MAX5 va 120m yashil lazer + AR kamerali AP40 Laser+ rover komplekti.",
     specs: [
-      "Kanallar: 1408 kanal (Full GNSS + L-Band PPP)",
-      "MAX5 Baza: 5W UHF + LoRa (25 km gacha), 13 200 mA·soat batareya",
-      "AP40 Laser+ Rover: 120m yashil lazer, 2 ta AR kamera, 120° IMU, 750g",
-      "Kontroller: CS3i Android 12 (5.5\" HD, 9000 mA·soat) + ApekSurv",
+      "Kanallar: 1408 kanal (Full GNSS + L-Band B2B-PPP/E6-HAS)",
+      "MAX5 Baza: 5W UHF + LoRa (25 km gacha), 13 200 mA·soat (Baza 8 soat / CORS 36 soat), OLED 1.39\"",
+      "AP40 Laser+ Rover: 120m yashil lazer, 2x 5 MP AR kamera, 120° IMU, 750g, IP68",
+      "Kontroller: CS3i Android 12 (5.5\" 1080×1920 Full HD, 9000 mA·soat, 24 soat) + ApekSurv",
       "To'liq komplekt: 1 ta umumiy qulay transport keysida"
     ],
     meta: {
@@ -150,10 +154,10 @@ const DEFAULT_PRODUCTS = [
       categoryRu: "GNSS оборудование",
       shortDescRu: "Автономный комплект: База MAX5 (радио до 25 км) + Ровер AP40 Laser+ (зеленый лазер 120 м и AR) + контроллер CS3i.",
       specsRu: [
-        "Каналы: 1408 каналов (GPS, ГЛОНАСС, BDS, Galileo, L-Band)",
-        "База MAX5: 5 Вт UHF + LoRa (до 25 км), АКБ 13 200 мА·ч, OLED 1.39\"",
-        "Ровер AP40: Зеленый лазер 120 м, 2 AR камеры, IMU 120°, 750 г",
-        "Контроллер: CS3i (Android 12, АКБ 9000 мА·ч) + ПО ApekSurv",
+        "Каналы: 1408 каналов (GPS, ГЛОНАСС, BDS, Galileo, L-Band PPP)",
+        "База MAX5: 5 Вт UHF + LoRa (до 25 км), АКБ 13 200 мА·ч (База 8 ч / CORS 36 ч), OLED 1.39\"",
+        "Ровер AP40: Зеленый лазер 120 м, 2x 5 МП AR камеры, IMU 120°, 750 г, IP68",
+        "Контроллер: CS3i (Android 12, 5.5\" FHD 1080×1920, АКБ 9000 мА·ч, 24 ч) + ApekSurv",
         "Комплектация: Всё в одном компактном кейсе со штативом и вехой"
       ],
       analysisUz: "Tashqi akkumulyator va alohida ratsiya muammosini butunlay hal qiluvchi, lazer va AR kamerali eng to'liq RTK komplekti.",
@@ -173,22 +177,22 @@ const DEFAULT_PRODUCTS = [
     imageUrl: "/images/bot/gnss_apeks_ap80_banner.jpg",
     shortDesc: "120m yashil lazer, ikki kamerali Vision + AR razbivka, 3D modellashtirish va 120° IMU flagman roveri.",
     specs: [
-      "Yashil lazer: 120 m masofa (±8 mm + 5 mm/m)",
-      "Kameralar: Old Visual 3D kamera (2–4 sm) + Pastki AR kamera (8 mm)",
-      "Kanallar: 1408 kanal + 0.96\" rangli OLED ekran",
-      "IMU tizimi: 120° kalibrlashsiz qiyalik kompensatsiyasi",
-      "Og'irligi va himoya: 750 gramm, IP67, 7000 mA·soat batareya"
+      "Yashil lazer: 120 m Class 3.0 (±8 mm + 5 mm/m, 30° qiyalikda)",
+      "Kameralar: Old 2 MP Visual 3D (2–4 sm @ 2–15 m) + Pastki 5 MP AR (8 mm)",
+      "Kanallar: 1408 kanal (RTK 8/15 mm, PPP 5/10 sm) + 0.96\" OLED ekran",
+      "IMU va Radio: 120° kalibrlashsiz IMU • 2W UHF (450–470 MHz, 8–15 km)",
+      "Batareya & Himoya: 7000 mA·soat (Rover 18h / Baza 7h / Statik 20h), IP67, 750 g"
     ],
     meta: {
       nameRu: "APEKS AP80 Pro (Лазер + AR + Видео)",
       categoryRu: "GNSS оборудование",
       shortDescRu: "Абсолютный флагман (750 г): зеленый лазер 120 м, 2 камеры для AR-выноса и 3D-моделирования, 120° IMU.",
       specsRu: [
-        "Лазерный дальномер: Зеленый лазер до 120 м",
-        "Две камеры: Фронтальная 3D-съемка + нижняя AR-разбивка (8 мм)",
-        "Каналы: 1408 каналов + цветной OLED экран 0.96\"",
-        "IMU: До 120° без калибровки",
-        "Вес и защита: 750 г, IP67, АКБ 7000 мА·ч"
+        "Лазерный дальномер: Зеленый Class 3.0 до 120 м (±8 мм + 5 мм/м)",
+        "Две камеры: Фронтальная 2 МП (2–4 см) + нижняя 5 МП AR-разбивка (8 мм)",
+        "Каналы: 1408 каналов (PPP 5/10 см) + цветной OLED экран 0.96\"",
+        "IMU и радио: 120° без калибровки • 2 Вт UHF (450–470 МГц, 8–15 км)",
+        "Питание и защита: 7000 мА·ч (Ровер 18 ч / База 7 ч / Статика 20 ч), IP67, 750 г"
       ],
       analysisUz: "Ochiq dalada — RTK, xandaqda — 120m lazer, fasadlarda — 3D fotogrammetriya, razbivkada — AR video: barcha vazifalar bitta 750g asbobda.",
       analysisRu: "Универсальный инструмент для любых задач — от межевания полей до 3D-моделирования фасадов и видеоразбивки.",
@@ -214,22 +218,22 @@ const DEFAULT_PRODUCTS = [
     imageUrl: "/images/bot/gnss_apeks_ap60_banner.jpg",
     shortDesc: "Old Visual 3D kamera va pastki AR razbivka kamerasiga ega professional Vision RTK.",
     specs: [
-      "Old kamera (Visual): 2–15 m masofada 2–4 sm aniqlik, 3D modellashtirish",
-      "Pastki kamera (AR): 8 mm aniqlikda video-razbivka",
-      "Kanallar: 1408 kanal, 0.96\" rangli OLED ekran",
-      "IMU: 120° kalibrlashsiz • Batareya: 7000 mA·soat (15+ soat)",
-      "Korpus: IP67 himoya, 800 g"
+      "Old kamera (2 MP Visual): 2–15 m masofada 2–4 sm aniqlik, 3D modellashtirish",
+      "Pastki kamera (5 MP AR): 8 mm aniqlikda video-razbivka (Global Shutter, 84°)",
+      "Kanallar: 1408 kanal, 2W UHF (410–470 MHz, 8–15 km), 0.96\" OLED ekran",
+      "IMU & Batareya: 120° IMU • 7.4V 7000 mA·soat (Rover 18 soat / Baza 7 soat / Statik 20 soat)",
+      "Korpus: IP67, IK08, <800 g (125×88 mm), -45°C dan +75°C"
     ],
     meta: {
       nameRu: "APEKS AP60 Vision (Две Камеры)",
       categoryRu: "GNSS оборудование",
       shortDescRu: "Профессиональный визуальный RTK приемник с двумя камерами для 3D-съемки фасадов и AR-выноса.",
       specsRu: [
-        "Фронтальная камера: 2–15 м (точность 2–4 см), 3D-моделирование",
-        "Нижняя камера: AR-вынос с точностью 8 мм",
-        "Каналы: 1408 каналов, экран OLED 0.96\"",
-        "IMU: До 120° • АКБ 7000 мА·ч (>15 ч)",
-        "Защита: IP67, вес 800 г"
+        "Фронтальная камера (2 МП): 2–15 м (точность 2–4 см), 3D-моделирование",
+        "Нижняя камера (5 МП): AR-вынос с точностью 8 мм (Global Shutter, 84°)",
+        "Каналы и радио: 1408 каналов, 2 Вт UHF (410–470 МГц, 8–15 км), OLED 0.96\"",
+        "IMU и АКБ: До 120° • 7.4В 7000 мА·ч (Ровер 18 ч / База 7 ч / Статика 20 ч)",
+        "Защита и вес: IP67, IK08, <800 г (125×88 мм)"
       ],
       analysisUz: "Bino fasadlari va kirish cheklangan sanoat hududlarini tashqaridan video orqali 3D planini olish uchun eng optimal yechim.",
       analysisRu: "Идеален для исполнительной съемки фасадов и инфраструктурных объектов без подъемников и лестниц.",
@@ -254,20 +258,20 @@ const DEFAULT_PRODUCTS = [
     imageUrl: "/images/bot/gnss_apeks_ap50_banner.jpg",
     shortDesc: "Fotogrammetrik vizual o'lchov (2–15m masofada 2–4 sm) va 120° IMU li GNSS priyomnik.",
     specs: [
-      "Vizual o'lchash: 2–15 m masofada 2–4 sm aniqlik",
-      "Kanallar: 1408 kanal, Full GNSS + L-Band",
-      "IMU tizimi: 120° kalibrlashsiz",
-      "Batareya: 7000 mA·soat • Himoya: IP68, 800 g"
+      "Kameralar: Old 2 MP Visual (2–15 m da 2–4 sm) + Pastki 5 MP AR (8 mm)",
+      "Kanallar: 1408 kanal (Full GNSS + B2B-PPP/E6-HAS), PPK 2.5/5 mm",
+      "IMU va Radio: 120° IMU • 2W UHF (410–470 MHz, 8–15 km), 4 LED indikator",
+      "Batareya & Himoya: 7000 mA·soat (Rover 18 soat / Statik 20 soat), IP67, <800 g"
     ],
     meta: {
       nameRu: "APEKS AP50 Vision IMU-RTK",
       categoryRu: "GNSS оборудование",
-      shortDescRu: "Визуальный фотограмметрический RTK приемник для съемки труднодоступных объектов по видео.",
+      shortDescRu: "Визуальный фотограмметрический RTK приемник с двумя камерами (2 МП + 5 МП) и IMU 120°.",
       specsRu: [
-        "Визуальная съемка: 2–4 см на дистанции 2–15 м",
-        "Каналы: 1408 каналов, Full GNSS + L-Band",
-        "IMU: 120° без калибровки",
-        "АКБ 7000 мА·ч • IP68, 800 г"
+        "Камеры: Фронтальная 2 МП (2–4 см на 2–15 м) + нижняя 5 МП AR (8 мм)",
+        "Каналы: 1408 каналов (B2B-PPP/E6-HAS), PPK 2.5/5 мм",
+        "IMU и радио: 120° IMU • 2 Вт UHF (410–470 МГц, 8–15 км), 4 LED",
+        "АКБ и защита: 7000 мА·ч (Ровер 18 ч / Статика 20 ч), IP67, <800 г"
       ],
       analysisUz: "Obyekt atrofida video-kadr olish orqali ofisda istalgan nuqta koordinatasini chiqarish mumkin — qayta borish xavfi yo'qoladi.",
       analysisRu: "Снимает риск повторных выездов на объект — видеоряд фиксирует всю обстановку в координатах.",
@@ -286,24 +290,28 @@ const DEFAULT_PRODUCTS = [
     imageUrl: "/images/bot/gnss_apeks_ap40.png",
     shortDesc: "120 metrli yashil lazer, ikki 5 MP AR kamera va 750 gramm vaznli eng xaridorgir lazerli rover.",
     specs: [
-      "Yashil lazer: 120 m masofa (quyoshda ham ko'rinadi)",
-      "Kameralar: 5 MP + 5 MP AR vizual razbivka",
-      "Kanallar: 1408 kanal, 120° IMU",
-      "Avtonomlik: 18 soat • Himoya: IP68, 750 g"
+      "Yashil lazer: 120 m Class 3.0 (±8 mm + 5 mm/m, quyoshda ham ko'rinadi)",
+      "Kameralar: 5 MP + 5 MP Global Shutter (30 fps, 84°) AR vizual razbivka",
+      "Kanallar: 1408 kanal, 120° IMU, 2W UHF (410–470 MHz, 8–15 km)",
+      "Avtonomlik & Himoya: 7000 mA·soat (Rover 18h / Baza 7h / Statik 20h), IP68, 750 g"
     ],
     meta: {
       nameRu: "APEKS AP40 Laser+ Ровер",
       categoryRu: "GNSS оборудование",
       shortDescRu: "Флагманский лазерный RTK ровер с зеленым лазером 120 м, двумя камерами 5 МП и весом 750 г.",
       specsRu: [
-        "Лазерный модуль: Зеленый лазер до 120 м",
-        "Камеры: Две камеры по 5 МП для видеоразбивки",
-        "Каналы: 1408 каналов, IMU 120°",
-        "Автономность: до 18 часов • IP68, 750 г"
+        "Лазерный модуль: Зеленый Class 3.0 до 120 м (±8 мм + 5 мм/м)",
+        "Камеры: Две камеры 5 МП Global Shutter (30 fps, 84°) для AR-разбивки",
+        "Каналы: 1408 каналов, IMU 120°, 2 Вт UHF (410–470 МГц, 8–15 км)",
+        "Автономность и защита: 7000 мА·ч (Ровер 18 ч / База 7 ч / Статика 20 ч), IP68, 750 г"
       ],
       analysisUz: "Bitta nuqtada turib ko'cha fasadlari, simyog'ochlar va burchaklarni joydan qimirlamay lazer bilan xaritalash mumkin.",
       analysisRu: "Один геодезист с AP40 Laser+ заменяет бригаду с тахеометром на объектах со сложной застройкой.",
-      gallery: ["/images/bot/gnss_apeks_ap40.png"]
+      gallery: [
+        "/images/bot/gnss_apeks_ap40.png",
+        "/images/bot/gnss_apeks_ap40_2.jpg",
+        "/images/bot/gnss_apeks_ap40_3.jpg"
+      ]
     }
   },
   {
@@ -316,26 +324,29 @@ const DEFAULT_PRODUCTS = [
     featured: false,
     icon: "gnss",
     imageUrl: "/images/bot/gnss_apeks_ap30.jpg",
-    shortDesc: "10–120m Class 3.0 yashil lazerli va ikki kamerali multifunksional GNSS roveri.",
+    shortDesc: "10 m gacha Class 3.0 yashil lazerli va ikki 5 MP kamerali multifunksional GNSS roveri.",
     specs: [
-      "Yashil lazer: 10–120 m, ±8 mm + 5 mm/m (30° gacha)",
-      "Old + Pastki kamera: Vizual o'lchov va AR razbivka",
-      "Kanallar: 1408 kanal, 120° IMU",
-      "Batareya: 7000 mA·soat • IP68, 750 g"
+      "Yashil lazer: 10 m gacha (Class 3.0), ±8 mm + 5 mm/m (30° qiyalikda)",
+      "Kameralar: Dual 5 MP Global Shutter (old lazer yo'naltirish + pastki AR razbivka)",
+      "Kanallar: 1408 kanal, 120° IMU, 2W UHF (410–470 MHz, 8–15 km)",
+      "Batareya & Himoya: 7000 mA·soat (Rover 18h / Statik 20h), IP67, <800 g"
     ],
     meta: {
       nameRu: "APEKS AP30 Laser & AR Камеры",
       categoryRu: "GNSS оборудование",
-      shortDescRu: "Универсальный GNSS приемник с зеленым лазером до 120 м и двумя камерами.",
+      shortDescRu: "Универсальный GNSS приемник с зеленым лазером до 10 м и двумя камерами 5 МП.",
       specsRu: [
-        "Зеленый лазер: 10–120 м (±8 мм + 5 мм/м)",
-        "Две камеры: Визуальные промеры и AR-вынос",
-        "Каналы: 1408 каналов, IMU 120°",
-        "АКБ 7000 мА·ч • IP68, 750 г"
+        "Зеленый лазер: до 10 м (Class 3.0, ±8 мм + 5 мм/м при наклоне до 30°)",
+        "Две камеры 5 МП: Фронтальная (наведение лазера) и нижняя (AR-вынос)",
+        "Каналы: 1408 каналов, IMU 120°, 2 Вт UHF (410–470 МГц, 8–15 км)",
+        "АКБ и защита: 7000 мА·ч (Ровер 18 ч / Статика 20 ч), IP67, <800 г"
       ],
-      analysisUz: "Magistral yo'l o'rtasidagi lyuk, daryo qirg'og'i yoki transformator podstansiyasi kabi xavfli nuqtalarni masofadan xavfsiz o'lchaydi.",
-      analysisRu: "Позволяет снимать закрытые территории, ЛЭП и крутые склоны без захода на опасный участок.",
-      gallery: ["/images/bot/gnss_apeks_ap30.jpg"]
+      analysisUz: "Yo'l chetidagi lyuk, ariq yoki elektr tayanch nuqtalarini 10 metrgacha yaqinlashmasdan yashil lazer va AR kamera orqali xavfsiz o'lchaydi.",
+      analysisRu: "Позволяет снимать труднодоступные точки на дистанции до 10 м без захода на опасный участок.",
+      gallery: [
+        "/images/bot/gnss_apeks_ap30.jpg",
+        "/images/bot/gnss_apeks_ap30_2.jpg"
+      ]
     }
   },
   {
@@ -350,20 +361,22 @@ const DEFAULT_PRODUCTS = [
     imageUrl: "/images/bot/gnss_apeks_ap20ar_banner.jpg",
     shortDesc: "Pastga qaragan 5 MP HD AR kamerali va 0.96\" OLED ekranli vizual razbivka roveri.",
     specs: [
-      "AR kamera: 5 MP HD (ekranda real yer sathida 8 mm aniqlikda belgi)",
-      "Displey: 0.96\" rangli OLED ekran + jismoniy tugmalar",
-      "Kanallar: 1408 kanal • 120° kalibrlashsiz IMU",
-      "Batareya: 7000 mA·soat (12–14 soat), IP67, 800 g"
+      "AR kamera: 5 MP Global Shutter (ekranda real yer sathida 8 mm aniqlikda belgi)",
+      "Displey: 0.96\" rangli OLED ekran + 2 ta LED jismoniy tugma",
+      "Kanallar: 1408 kanal (PPP 10/20 sm) • 120° kalibrlashsiz IMU",
+      "Batareya & Radio: 7000 mA·soat (Rover 18h / Baza 7h / Statik 20h) • 2W UHF (8–15 km)",
+      "Korpus: IP67, IK08, <800 g (125×88 mm)"
     ],
     meta: {
       nameRu: "APEKS AP20AR (AR Видео-вынос)",
       categoryRu: "GNSS оборудование",
       shortDescRu: "GNSS приемник с нижней 5 МП AR камерой для скоростного визуального выноса точек.",
       specsRu: [
-        "AR-камера: 5 МП HD с наложением меток (точность 8 мм)",
-        "Дисплей: Цветной OLED 0.96\" + кнопки управления",
-        "Каналы: 1408 каналов • IMU 120°",
-        "АКБ 7000 мА·ч (12–14 ч), IP67, 800 г"
+        "AR-камера: 5 МП Global Shutter (точность выноса 8 мм)",
+        "Дисплей: Цветной OLED 0.96\" + 2 физические кнопки",
+        "Каналы: 1408 каналов (PPP 10/20 см) • IMU 120°",
+        "АКБ и радио: 7000 мА·ч (Ровер 18 ч / База 7 ч / Статика 20 ч) • 2 Вт UHF",
+        "Корпус: IP67, IK08, <800 г (125×88 мм)"
       ],
       analysisUz: "Raqamlarga qarab vexani surish o'rniga ekrandagi yerga tushirilgan qizil doira ustiga vexani qo'yib razbivkani 2–3x tezlashtiradi.",
       analysisRu: "Вместо числовых подсказок инженер видит землю под ногами с наложенной виртуальной меткой.",
@@ -389,8 +402,8 @@ const DEFAULT_PRODUCTS = [
       "Kanallar: 1408 kanal (Full GNSS + L-Band PPP)",
       "RTK aniqlik: 8 mm + 1 ppm (H) / 15 mm + 1 ppm (V), fiks < 5 s",
       "IMU: 120° kalibrlashsiz (60° og'ishda ≤ 2 sm)",
-      "Portlar: Bluetooth, Wi-Fi, NFC, RS232, Type-C, SIM, UHF radio",
-      "Batareya: 7000 mA·soat (15–18 soat), IP67, 800 g"
+      "Portlar: Bluetooth 5.2, Wi-Fi, NFC, RS232, Type-C, SIM, 2W UHF (8–15 km)",
+      "Batareya: 7000 mA·soat (Rover 18h / Baza 7h / Statik 20h), IP67, <800 g"
     ],
     meta: {
       nameRu: "APEKS AP20 IMU-RTK",
@@ -400,8 +413,8 @@ const DEFAULT_PRODUCTS = [
         "Каналы: 1408 каналов (Full GNSS + L-Band)",
         "Точность RTK: 8 мм + 1 ppm (H) / 15 мм + 1 ppm (V), фикс < 5 с",
         "IMU: До 120° без калибровки",
-        "Связь: Bluetooth, Wi-Fi, NFC, RS232, Type-C, SIM, UHF",
-        "АКБ 7000 мА·ч (до 18 ч), IP67, 800 г"
+        "Связь: Bluetooth 5.2, Wi-Fi, NFC, RS232, Type-C, SIM, 2 Вт UHF (8–15 км)",
+        "АКБ 7000 мА·ч (Ровер 18 ч / База 7 ч / Статика 20 ч), IP67, <800 г"
       ],
       analysisUz: "Daraxtlar ostida va to'siqlar yonida vexani 120° gacha egib 1 soniyada fiks olish kunlik unumdorlikni 40% ga oshiradi.",
       analysisRu: "Надежный «рабочий конь» для кадастра и стройки, исключающий необходимость центрировать веху по уровню.",
@@ -426,20 +439,20 @@ const DEFAULT_PRODUCTS = [
     specs: [
       "Kanallar: 1408 kanal, ko'p tizimli GNSS platasi",
       "RTK aniqlik: 8 mm + 1 ppm (H) / 15 mm + 1 ppm (V)",
-      "IMU: 120° kalibrlashsiz qiyalik kompensatsiyasi",
-      "Aloqa: 4G SIM karta, Bluetooth, Wi-Fi, NFC, Type-C, UHF radio",
-      "Himoya: IP67, ultra-yengil korpus"
+      "IMU & Radio: 120° kalibrlashsiz IMU • 2W UHF (410–470 MHz, 8–15 km)",
+      "Aloqa: 4G SIM karta, Bluetooth 5.2, Wi-Fi, NFC, Type-C, 32 GB xotira",
+      "Batareya & Himoya: 7000 mA·soat (Rover 18h / Statik 20h), IP67, IK08, <800 g"
     ],
     meta: {
       nameRu: "APEKS AP10 Компактный Ровер",
       categoryRu: "GNSS оборудование",
       shortDescRu: "Ультракомпактный сетевой RTK ровер для ежедневной кадастровой съемки в сетях CORS.",
       specsRu: [
-        "Каналы: 1408 каналов",
+        "Каналы: 1408 каналов (PPK 2.5/5 мм, PPP 10/20 см)",
         "Точность RTK: 8 мм в плане, 15 мм по высоте",
-        "IMU: До 120° без калибровки",
-        "Связь: 4G SIM, Bluetooth, Wi-Fi, NFC, Type-C, UHF",
-        "Защита: IP67, карманный форм-фактор"
+        "IMU и радио: 120° IMU • 2 Вт UHF (410–470 МГц, 8–15 км)",
+        "Связь: 4G SIM, Bluetooth 5.2, Wi-Fi, NFC, Type-C, 32 ГБ",
+        "АКБ и защита: 7000 мА·ч (Ровер 18 ч / Статика 20 ч), IP67, <800 г"
       ],
       analysisUz: "Har kuni kilometrlab piyoda yurib chegara xaritalaydigan kadastr muhandislari uchun jismoniy charchoqni yo'qotadi.",
       analysisRu: "Снижает физическую нагрузку на инженера при многочасовых пеших переходах.",
@@ -455,28 +468,32 @@ const DEFAULT_PRODUCTS = [
     status: "in_stock",
     featured: false,
     icon: "gnss",
-    imageUrl: "/images/gnss-rtk.jpg",
-    shortDesc: "Vexa va shtativsiz, smartfon bilan qo'lda tutib santimetrli GIS syomka qiluvchi portativ RTK moduli.",
+    imageUrl: "/images/bot/gnss_apeks_aps1_main.jpg",
+    shortDesc: "Vexa va shtativsiz, smartfon bilan qo'lda tutib santimetrli GIS syomka qiluvchi 210g portativ RTK moduli.",
     specs: [
-      "Kanallar: 1408 kanal (GPS, GLONASS, Galileo, BeiDou, QZSS)",
-      "RTK aniqlik: Gorizontal 2 sm + 1 ppm, Vertikal 3 sm + 1 ppm",
+      "Kanallar: 1408 kanal (GPS, GLONASS, Galileo, BeiDou, QZSS, SBAS) + IMU 60°",
+      "RTK aniqlik: Gorizontal 2 sm + 1 ppm, Vertikal 3 sm + 1 ppm (≤5 s)",
       "Initsializatsiya: Issiq start ≤ 3 s, Sovuq start ≤ 30 s",
-      "Batareya: 1800 mA·soat (10+ soat), Type-C tezkor zaryad",
-      "Aloqa: Bluetooth orqali Android smartfon/planshetga ulanish"
+      "Batareya: 7.4V 1800 mA·soat (≥10 soat), Type-C (5V/2A)",
+      "Vazni & Himoya: ≤210 g (118×52×36 mm), Bluetooth, IP67, 1.6 m tushish"
     ],
     meta: {
       nameRu: "APEKS APS1 Портативный Ручной RTK",
       categoryRu: "GNSS оборудование",
-      shortDescRu: "Высокоточный ручной RTK модуль для ГИС-съемки прямо со смартфоном без вехи и штатива.",
+      shortDescRu: "Высокоточный ручной RTK модуль (≤210 г) для ГИС-съемки со смартфоном без вехи и штатива.",
       specsRu: [
-        "Каналы: 1408 каналов",
-        "Точность RTK: 2 см в плане, 3 см по высоте",
-        "Батарея: 1800 мА·ч (>10 часов), порт Type-C",
-        "Интерфейс: Подключение по Bluetooth к Android"
+        "Каналы: 1408 каналов (GPS, ГЛОНАСС, Galileo, BeiDou, QZSS) + IMU 60°",
+        "Точность RTK: 2 см в плане, 3 см по высоте (фикс ≤5 с)",
+        "Батарея: 7.4В 1800 мА·ч (≥10 часов), порт Type-C",
+        "Вес и защита: ≤210 г (118×52×36 мм), Bluetooth, IP67, 1.6 м падение"
       ],
       analysisUz: "Gaz quvurlari, suv tarmoqlari, elektr simyog'ochlari va o'rmon xo'jaligi obyektlarini soniyalar ichida santimetr aniqlikda xaritaga tushiradi.",
       analysisRu: "Идеален для коммунальных служб, лесного фонда и сельского хозяйства для быстрой привязки объектов.",
-      gallery: ["/images/gnss-rtk.jpg"]
+      gallery: [
+        "/images/bot/gnss_apeks_aps1_main.jpg",
+        "/images/bot/gnss_apeks_aps1_2.jpg",
+        "/images/bot/gnss_apeks_aps1_3.jpg"
+      ]
     }
   },
 
@@ -490,63 +507,71 @@ const DEFAULT_PRODUCTS = [
     status: "in_stock",
     featured: false,
     icon: "gnss",
-    imageUrl: "",
-    shortDesc: "To'liq fizik QWERTY klaviaturali, 9000 mA·soat batareyali IP68 dala kontrolleri.",
+    imageUrl: "/images/bot/ctrl_cs3i_main.jpg",
+    shortDesc: "Android 12 OS, Full HD 5.5\" ekran, fizik QWERTY klaviatura va 24 soatlik 9000 mA·soat batareyali IP68 kontroller.",
     specs: [
-      "Ekran: 5.5\" IPS HD (720×1440), quyosh va qo'lqopda ishlaydi",
+      "Ekran: 5.5\" IPS Full HD (1080×1920), quyosh va qo'lqopda ishlaydi",
       "Klaviatura: To'liq fizik QWERTY + raqamli tugmalar",
-      "Xotira: 8 yadroli 2.0 GHz, 4 GB RAM + 64 GB ROM, Android 11",
-      "Batareya: 9 000 mA·soat (16–20 soat uzluksiz ish)",
-      "Aloqa & Himoya: Dual-SIM 4G LTE, Wi-Fi, NFC, 13 MP kamera, IP68"
+      "Xotira va OS: 8 yadroli 2.0 GHz, 4 GB RAM + 64 GB ROM (SD 512 GB), Android 12",
+      "Batareya: 9 000 mA·soat (24 soat ish, ≤4 soat tezkor zaryad)",
+      "Aloqa & Himoya: Dual-SIM 4G, Wi-Fi 2.4/5G, BT 5.0 BLE, NFC, 13 MP, IP68, 410 g"
     ],
     meta: {
       nameRu: "Полевой контроллер Apeks CS3i",
       categoryRu: "Контроллеры и планшеты",
-      shortDescRu: "Ударопрочный полевой контроллер с аппаратной QWERTY-клавиатурой и АКБ 9000 мА·ч (IP68).",
+      shortDescRu: "Ударопрочный полевой контроллер на Android 12 с экраном 1080×1920 и АКБ 9000 мА·ч (24 ч, IP68).",
       specsRu: [
-        "Дисплей: 5.5\" IPS HD, работа под солнцем и в перчатках",
+        "Дисплей: 5.5\" IPS Full HD (1080×1920), работа в перчатках",
         "Клавиатура: Аппаратная QWERTY клавиатура",
-        "Память: 8 ядер 2.0 ГГц, 4/64 ГБ, Android 11",
-        "Батарея: 9 000 мА·ч (16–20 часов работы)",
-        "Защита: IP68, падения с 1.5 м на бетон"
+        "Память и ОС: 8 ядер 2.0 ГГц, 4/64 ГБ (SD до 512 ГБ), Android 12",
+        "Батарея: 9 000 мА·ч (до 24 часов работы, зарядка ≤4 ч)",
+        "Связь и защита: 4G, Wi-Fi 2.4/5G, BT 5.0 BLE, NFC, 13 МП, IP68, 410 г"
       ],
-      analysisUz: "Qishda qo'lqopni yechmasdan kod kiritish va 9000 mA·soat quvvat bilan kun bo'yi zaryadsiz ishlash imkonini beradi.",
-      analysisRu: "Позволяет комфортно вводить пикеты зимой в перчатках и не садится на морозе.",
-      gallery: []
+      analysisUz: "Qishda qo'lqopni yechmasdan kod kiritish va 9000 mA·soat quvvat bilan 24 soatgacha uzluksiz ishlash imkonini beradi.",
+      analysisRu: "Позволяет комфортно вводить пикеты зимой в перчатках и обеспечивает до 24 часов автономности.",
+      gallery: [
+        "/images/bot/ctrl_cs3i_main.jpg",
+        "/images/bot/ctrl_cs3i_2.jpg",
+        "/images/bot/ctrl_cs3i_3.png"
+      ]
     }
   },
   {
     id: "ctrl_cs5i",
-    name: "Apeks CS5i Pro Kontroller",
+    name: "Apeks CS5i Dala Kontrolleri",
     brand: "APEKS",
     category: "Kontroller va planshetlar",
     priceUsd: 0,
     status: "in_stock",
     featured: false,
     icon: "gnss",
-    imageUrl: "",
-    shortDesc: "Qualcomm Snapdragon 662 protsessori va 500 nit Full HD+ ekranga ega premium kontroller (420 g).",
+    imageUrl: "/images/bot/ctrl_cs5i_main.jpg",
+    shortDesc: "Qualcomm Snapdragon 662, 500 nit Full HD+ ekran va 9000 mA·soat (22 soat) batareyali dala kontrolleri (420 g).",
     specs: [
-      "Protsessor: Qualcomm Snapdragon 662 (8 yadroli 2.0 GHz)",
-      "Ekran: 5.5\" Full HD+ (1920×1080), 401 ppi, 500 nit",
-      "Xotira va OS: 4 GB RAM + 64 GB ROM, Android 12",
-      "Aloqa: 4G LTE, 2.4G/5G Wi-Fi, Bluetooth 5.0, NFC",
-      "Vazni: Atigi 420 gramm, IP68 (-20°C dan +65°C)"
+      "Protsessor: Qualcomm SDM 662 (8 yadroli 2.0 GHz)",
+      "Ekran: 5.5\" IPS LTPS Full HD+ (1920×1080, 401 ppi, 500 nit), QWERTY",
+      "Xotira va OS: 4 GB RAM + 64 GB ROM (MicroSDHC 128 GB), Android 12",
+      "Batareya & Aloqa: 9 000 mA·soat (22 soat), 4G LTE, Wi-Fi 2.4/5G, BT 5.0, NFC",
+      "Vazni & Himoya: 420 gramm (228×96×21 mm), IP68, 1.2 m tushish"
     ],
     meta: {
-      nameRu: "Контроллер Apeks CS5i Pro",
+      nameRu: "Полевой контроллер Apeks CS5i",
       categoryRu: "Контроллеры и планшеты",
-      shortDescRu: "Премиальный контроллер на Qualcomm Snapdragon 662 с Full HD+ экраном 500 нит.",
+      shortDescRu: "Премиальный контроллер на Qualcomm SDM 662 с экраном Full HD+ 500 нит и АКБ 9000 мА·ч (22 ч).",
       specsRu: [
         "Процессор: Qualcomm SDM 662 (8 ядер 2.0 ГГц)",
-        "Экран: 5.5\" Full HD+ (1920×1080), яркость 500 нит",
-        "Память и ОС: 4/64 ГБ, Android 12",
-        "Связь: Wi-Fi 2.4/5G, Bluetooth 5.0, 4G LTE, NFC",
-        "Вес: 420 г, защита IP68"
+        "Экран: 5.5\" IPS Full HD+ (1920×1080), яркость 500 нит, QWERTY",
+        "Память и ОС: 4/64 ГБ (MicroSDHC до 128 ГБ), Android 12",
+        "АКБ и связь: 9 000 мА·ч (22 ч), Wi-Fi 2.4/5G, BT 5.0, 4G LTE, NFC",
+        "Вес и защита: 420 г, IP68, падения с 1.2 м на бетон (-20°C..+65°C)"
       ],
       analysisUz: "Snapdragon arxitekturasi yuz minglab nuqtali murakkab 3D BIM loyihalarni qotishlarsiz aylantirishni ta'minlaydi.",
       analysisRu: "Платформа Snapdragon исключает задержки при зумировании масштабных генеральных планов прямо на вехе.",
-      gallery: []
+      gallery: [
+        "/images/bot/ctrl_cs5i_main.jpg",
+        "/images/bot/ctrl_cs5i_2.jpg",
+        "/images/bot/ctrl_cs5i_3.jpg"
+      ]
     }
   },
   {
@@ -558,29 +583,71 @@ const DEFAULT_PRODUCTS = [
     status: "on_order",
     featured: false,
     icon: "gnss",
-    imageUrl: "",
-    shortDesc: "8 dyuymli 400 nit ekran, 5G aloqa va o'rnatilgan GNSS RTK modulli sanoat plansheti.",
+    imageUrl: "/images/bot/ctrl_ts8i_main.jpg",
+    shortDesc: "8 dyuymli 400 nit ekran, 5G aloqa va 1408 kanalli GNSS RTK modulli sanoat plansheti.",
     specs: [
+      "GNSS RTK: 1408 kanal (RTK 2 sm HRMS, PPK 3/5 mm, PPP B2B/E6-HAS)",
       "Ekran: 8\" sensorli LCD (1280×800), 400 nit yorqinlik",
-      "Protsessor: Qualcomm SM4350 2.0 GHz 5G platformasi",
-      "Xotira va OS: 6 GB RAM + 128 GB ROM, Android 13",
-      "O'rnatilgan GNSS RTK moduli + 13 MP / 5 MP kameralar",
-      "Aloqa: 5G, 4G, Bluetooth 5.1, Type-C"
+      "Protsessor & Xotira: Qualcomm SM4350 2.0 GHz 5G, 6 GB RAM + 128 GB ROM, Android 13",
+      "Kameralar & Batareya: 5 MP + 13 MP kamera, 9 000 mA·soat batareya",
+      "Aloqa & Himoya: 5G, Dual-SIM 4G, Wi-Fi 2.4/5G, BT 5.1, NFC, IP67, 630 g"
     ],
     meta: {
       nameRu: "Планшет Apeks TS8i Pro 5G",
       categoryRu: "Контроллеры и планшеты",
-      shortDescRu: "Защищенный 8-дюймовый полевой планшет с модемом 5G, Android 13 и встроенным RTK.",
+      shortDescRu: "Защищенный 8-дюймовый планшет с 5G, Android 13 и встроенным 1408-канальным GNSS RTK.",
+      specsRu: [
+        "GNSS RTK: 1408 каналов (RTK 2 см HRMS, PPK 3/5 мм, B2B-PPP/E6-HAS)",
+        "Экран: 8\" (1280×800), яркость 400 нит",
+        "Процессор и память: Qualcomm SM4350 2.0 ГГц (5G), 6/128 ГБ, Android 13",
+        "Камеры и АКБ: 5/13 МП, батарея 9 000 мА·ч (QC 4+)",
+        "Связь и защита: 5G/4G Dual-SIM, Wi-Fi 2.4/5G, BT 5.1, NFC, IP67, 630 г"
+      ],
+      analysisUz: "8 dyuymli katta ekranda ortofotorejalar va 3D modellar kaftdek ko'rinadi, o'rnatilgan 1408 kanalli GNSS RTK esa tashqi roverlarsiz 2 sm aniqlik beradi.",
+      analysisRu: "Большой экран и встроенный 1408-канальный RTK модуль позволяют работать с ортофотопланами и снимать с точностью 2 см.",
+      gallery: [
+        "/images/bot/ctrl_ts8i_main.jpg",
+        "/images/bot/ctrl_ts8i_2.png",
+        "/images/bot/ctrl_ts8i_3.jpg"
+      ]
+    }
+  },
+  {
+    id: "ctrl_ts8i_std",
+    name: "Apeks TS8i 5G Sanoat Plansheti",
+    brand: "APEKS",
+    category: "Kontroller va planshetlar",
+    priceUsd: 0,
+    status: "on_order",
+    featured: false,
+    icon: "gnss",
+    imageUrl: "/images/bot/ctrl_ts8i_std_main.png",
+    shortDesc: "8 dyuymli 400 nit ekran, Qualcomm SM4350 5G va 9000 mA·soat batareyali dala GIS plansheti.",
+    specs: [
+      "Ekran: 8\" sensorli LCD (1280×800), 400 nit quyoshda o'qiladigan",
+      "Protsessor & Xotira: Qualcomm SM4350 2.0 GHz 5G, 6 GB RAM + 128 GB ROM, Android 13",
+      "Batareya & Kameralar: 9 000 mA·soat (Quick Charge 4+), old 5 MP / orqa 13 MP",
+      "Navigatsiya: Multi-GNSS (GPS, GLONASS, BeiDou, Galileo) + E-kompas, giroskop",
+      "Aloqa & Himoya: 5G/4G Dual-SIM, Wi-Fi 2.4/5G, BT 5.1, NFC, IP67, 630 g"
+    ],
+    meta: {
+      nameRu: "Планшет Apeks TS8i 5G",
+      categoryRu: "Контроллеры и планшеты",
+      shortDescRu: "Защищенный 8-дюймовый 5G планшет на Android 13 (Qualcomm SM4350, 6/128 ГБ, 9000 мА·ч, IP67).",
       specsRu: [
         "Экран: 8\" (1280×800), яркость 400 нит",
-        "Процессор: Qualcomm SM4350 2.0 ГГц с 5G",
-        "Память и ОС: 6/128 ГБ, Android 13",
-        "Интегрированный GNSS модуль + камеры 13/5 МП",
-        "Связь: 5G/4G, Bluetooth 5.1, Wi-Fi"
+        "Процессор и память: Qualcomm SM4350 2.0 ГГц (5G), 6/128 ГБ, Android 13",
+        "Питание и камеры: 9 000 мА·ч (QC 4+), камеры 5 МП / 13 МП",
+        "Навигация: GPS/ГЛОНАСС/BDS/Galileo + гироскоп, компас",
+        "Связь и защита: 5G/4G Dual-SIM, Wi-Fi 2.4/5G, BT 5.1, NFC, IP67, 630 г"
       ],
-      analysisUz: "8 dyuymli katta ekranda ortofotorejalar va 3D modellar kaftdek ko'rinadi, 5G esa fayllarni soniyada ofisga uzatadi.",
-      analysisRu: "Большая рабочая область экрана ускоряет проверку чертежей и ортофотопланов в поле в разы.",
-      gallery: []
+      analysisUz: "RTK qabul qiluvchilarni boshqarish, yirik CAD chizmalarni ko'rish va GIS ma'lumotlarini 5G orqali tezkor almashish uchun ideal yirik ekranli planshet.",
+      analysisRu: "Надежный полевой 8\" 5G планшет для управления GNSS-приемниками и работы с тяжелыми CAD/GIS картами в поле.",
+      gallery: [
+        "/images/bot/ctrl_ts8i_std_main.png",
+        "/images/bot/ctrl_ts8i_std_2.png",
+        "/images/bot/ctrl_ts8i_std_3.png"
+      ]
     }
   },
 
@@ -594,7 +661,7 @@ const DEFAULT_PRODUCTS = [
     status: "on_order",
     featured: false,
     icon: "gnss",
-    imageUrl: "",
+    imageUrl: "/images/bot/ant_tca920_main.jpg",
     shortDesc: "Doimiy baza va CORS stansiyalari uchun sub-millimetrli 3D Choke Ring etalon antennasi.",
     specs: [
       "Signallar: GPS, GLONASS, Galileo, BeiDou, QZSS, NavIC, L-Band",
@@ -614,39 +681,49 @@ const DEFAULT_PRODUCTS = [
       ],
       analysisUz: "Bino tomidagi metall konstruksiyalardan qaytgan soxta signallarni 100% so'ndirib, eng toza CORS tuzatishini uzatadi.",
       analysisRu: "Полностью устраняет отражения сигналов от кровли и металлоконструкций на стационарных базах.",
-      gallery: []
+      gallery: [
+        "/images/bot/ant_tca920_main.jpg",
+        "/images/bot/ant_tca920_2.jpg",
+        "/images/bot/ant_tca920_3.jpg"
+      ]
     }
   },
   {
     id: "ant_radio_adl35",
-    name: "ADL35 Tashqi UHF Radio (35W)",
+    name: "ADL35 Tashqi UHF Radio (35W max)",
     brand: "APEKS",
     category: "GNSS antennalar & Radio",
     priceUsd: 0,
     status: "in_stock",
     featured: false,
     icon: "radar",
-    imageUrl: "",
-    shortDesc: "Tog'lar va chuqur karerlarda 30+ km masofaga signal uzatuvchi 35 Watt tashqi UHF radiomodem.",
+    imageUrl: "/images/bot/ant_adl35_main.jpg",
+    shortDesc: "Tog'lar va chuqur karerlarda uzoq masofaga signal uzatuvchi 35W (max) tashqi UHF radiomodem.",
     specs: [
-      "Chastota: 410 – 470 MHz, 12.5 / 25 kHz kanal kengligi",
-      "Chiqish quvvati: 5W / 10W / 20W / 35W sozlanuvchan",
-      "Protokollar: TrimTalk, TrimMark3, Transparent, Satel",
-      "Quvvat & Himoya: 9–16V DC, radiatorli korpus, IP67"
+      "Chastota: 410 – 470 MHz, 12.5 / 25 kHz (GFSK / 4FSK)",
+      "Chiqish quvvati: 5W (Low) / 22W (Medium) / 28W (High), 35W max",
+      "Protokollar: TRIMTALK, TRIMMK3, TRANSEOT (9600–115200 bps)",
+      "Aloqa & Ekran: OLED ekran, Bluetooth (>5 m), Lemo 5-pin RS-232",
+      "Quvvat & Himoya: 9–16V DC, IP67, 2 kg (175×130×86.5 mm), -40°C..+65°C"
     ],
     meta: {
-      nameRu: "Внешний радиомодем ADL35 (35W)",
+      nameRu: "Внешний радиомодем ADL35 (35W max)",
       categoryRu: "GNSS антенны & Радио",
-      shortDescRu: "Высокомощный внешний UHF радиомодем 35 Вт с дальностью до 30+ км для карьеров.",
+      shortDescRu: "Высокомощный внешний UHF радиомодем до 35 Вт (410–470 МГц) с OLED экраном и Bluetooth.",
       specsRu: [
-        "Частоты: 410–470 МГц",
-        "Мощность: Переключаемая 5 / 10 / 20 / 35 Вт",
-        "Протоколы: TrimTalk, TrimMark3, Satel, South",
-        "Питание и защита: 9–16 В DC, корпус IP67"
+        "Частоты: 410–470 МГц, шаг 12.5 / 25 кГц (GFSK / 4FSK)",
+        "Мощность: 5 Вт (Low) / 22 Вт (Medium) / 28 Вт (High), 35 Вт макс",
+        "Протоколы: TRIMTALK, TRIMMK3, TRANSEOT",
+        "Интерфейсы: OLED экран, Bluetooth (>5 м), Lemo 5-pin RS-232",
+        "Питание и защита: 9–16 В DC, IP67, 2 кг (-40°C..+65°C)"
       ],
       analysisUz: "100+ metrlik karer chuqurliklari va adirlar ortida roverlar baza signalini yo'qotmasligini kafolatlaydi.",
       analysisRu: "Исключает срывы инициализации роверов в глубоких карьерах и на масштабных линейных объектах.",
-      gallery: []
+      gallery: [
+        "/images/bot/ant_adl35_main.jpg",
+        "/images/bot/ant_adl35_2.jpg",
+        "/images/bot/ant_adl35_3.png"
+      ]
     }
   },
 
@@ -663,22 +740,22 @@ const DEFAULT_PRODUCTS = [
     imageUrl: "/images/bot/ascan_x1_banner.jpg",
     shortDesc: "Shtativsiz, piyoda yurgan holda sekundiga 200 000 nuqta oluvchi mobil RGB 3D SLAM lazer skaneri.",
     specs: [
-      "Lazer: 40 ta nur (905 nm Class 1), masofa 70 metrgacha",
+      "Lazer: 40 ta nur (905 nm Class 1), 70 m @ 80% / 40 m @ 10% qaytish",
       "Tezlik & Qamrov: 200 000 nuqta/sek • 360° × 59° ko'rish maydoni",
-      "Aniqlik: Nisbiy 1 sm, mutlaq 5 sm",
-      "Kameralar: 3x 2 MP Global Shutter (rangli RGB nuqtalar buluti)",
-      "SLAM texnologiya: GPS siz podval, shaxta va tunnellarda ishlaydi"
+      "Aniqlik: Nisbiy 1 sm, mutlaq 5 sm • 1408 kanal GNSS RTK (8/15 mm)",
+      "Kameralar & Xotira: 3x 2 MP Global Shutter (300°×101°) • 256 GB SSD",
+      "Batareya & Himoya: 47.52 Wh (~2.5 soat), IP64, 1.5 kg (.las/.laz/.e57/.ply)"
     ],
     meta: {
       nameRu: "3D SLAM Сканер Ascan X1",
       categoryRu: "3D сканеры",
       shortDescRu: "Мобильный ручной 3D лазерный сканер (200 000 точек/сек, 70 м, RGB) для съемки в движении без GPS.",
       specsRu: [
-        "Лазер: 40 лучей (905 нм), дальность до 70 м",
+        "Лазер: 40 лучей (905 нм Class 1), 70 м @ 80% / 40 м @ 10%",
         "Скорость: 200 000 точек/сек, обзор 360° × 59°",
-        "Точность: Относительная 1 см, абсолютная до 5 см",
-        "Камеры: 3 RGB камеры с глобальным затвором",
-        "SLAM: Работает без GPS под землей и внутри зданий"
+        "Точность: Относительная 1 см, абсолютная 5 см • GNSS 1408 каналов",
+        "Камеры и SSD: 3x 2 МП Global Shutter • встроенный 256 ГБ SSD",
+        "Питание и защита: 47.52 Вт·ч (~2.5 ч), IP64, 1.5 кг (APEKS-LIVE/CORE)"
       ],
       analysisUz: "Ko'p qavatli bino yoki sanoat sexini piyoda aylanib chiqib 1 soatda to'liq 3D model va BIM chizma olish imkonini beradi.",
       analysisRu: "Сокращает сроки обмерочных работ крупных цехов и зданий с недель до пары часов.",
@@ -697,34 +774,74 @@ const DEFAULT_PRODUCTS = [
   // -------------------- EHOLOTLAR --------------------
   {
     id: "eholot_baths3",
-    name: "BathS-3 Gidrografik Eholot Kema",
+    name: "APEKS ABATH-3 (BathS-3) Eholot Kema",
     brand: "APEKS",
     category: "Eholotlar",
     priceUsd: 0,
     status: "on_order",
     featured: false,
     icon: "radar",
-    imageUrl: "",
-    shortDesc: "Daryo va suv omborlari tubini avtopilotda xaritalovchi ikki antennali GNSS RTK eholot kateri.",
+    imageUrl: "/images/bot/eholot_baths3_main.jpg",
+    shortDesc: "Daryo va suv omborlari tubini avtopilotda xaritalovchi ikki antennali GNSS RTK + 200 kHz eholot kateri.",
     specs: [
-      "Korpus: 0.98×0.52 m Karbon + Kevlar, sayoz botish 8.5 sm, yuk 35 kg",
-      "Motorlar: 2x 900W cho'tkasiz turbina (7 m/s tezlik)",
-      "Avtonomlik: 2x 25 Ah batareya — 7 soat uzluksiz suzish",
-      "Navigatsiya: Ikki antennali GNSS RTK + millimetrli eholot + avtopilot"
+      "Korpus: 0.98×0.52×0.255 m Karbon + Kevlar, botish 8.5 sm, vazn 7/30 kg, yuk 35 kg",
+      "Dvigatel & Batareya: 900W (5300 RPM, top 7 m/s) • 2x 33.6V 25 Ah (7h @ 1.5 m/s; 3h @ 2 m/s)",
+      "Navigatsiya & Eholot: Dual GNSS RTK + 200 Hz IMU • 200 kHz eholot (0.15–200 m, ±1 sm+0.1%D)",
+      "Xavfsizlik & Pult: mmWave radar (0.1–20 m), 360° kamera, AquaSurvey pulti (1200 nit), IP67"
     ],
     meta: {
-      nameRu: "Гидрографический дрон BathS-3",
+      nameRu: "Гидрографический дрон APEKS ABATH-3",
       categoryRu: "Эхолоты",
-      shortDescRu: "Беспилотный гидрографический комплекс из карбона и кевлара с RTK-навигацией и автопилотом.",
+      shortDescRu: "Автономный гидрографический катер (карбон+кевлар) с Dual GNSS RTK, радаром и эхолотом 200 кГц.",
       specsRu: [
-        "Корпус: 0.98×0.52 м (углепластик и кевлар), осадка 8.5 см",
-        "Движители: 2 водомета по 900 Вт, скорость до 7 м/с",
-        "Питание: До 7 часов непрерывной съемки",
-        "Навигация: Двухантенный GNSS RTK + эхолот + автопилот"
+        "Корпус: 0.98×0.52×0.255 м (карбон+кевлар), осадка 8.5 см, нагрузка 35 кг",
+        "Двигатель и АКБ: 900 Вт (до 7 м/с) • 2x 33.6В 25 А·ч (7 ч @ 1.5 м/с; 3 ч @ 2 м/с)",
+        "Эхолот и GNSS: 200 кГц (0.15–200 м, ±1 см+0.1%D) + Dual GNSS RTK + 200 Гц IMU",
+        "Безопасность и пульт: mmWave радар (0.1–20 м), 360° камера, пульт 1200 нит, IP67"
       ],
-      analysisUz: "Kuchli oqimli daryolar va zaharli sanoat havzalarida qayiqda xavf ostida suzmasdan qirg'oqdan avtopilotda batimetriya olish imkonini beradi.",
-      analysisRu: "Исключает риск для жизни людей на бурных водоемах, формируя 3D карты глубин в автопилоте.",
-      gallery: []
+      analysisUz: "Kuchli oqimli daryolar va sanoat havzalarida mmWave radar hamda Dual GNSS avtopilot yordamida xavfsiz batimetriya o'lchovini bajaradi.",
+      analysisRu: "Обеспечивает безопасную батиметрию на сложных водоемах благодаря Dual GNSS, mmWave радару и ПО AquaSurvey.",
+      gallery: [
+        "/images/bot/eholot_baths3_main.jpg",
+        "/images/bot/eholot_baths3_2.jpg",
+        "/images/bot/eholot_baths3_3.jpg"
+      ]
+    }
+  },
+  {
+    id: "eholot_abath6",
+    name: "APEKS ABATH-6 Gidrografik Eholot Kema",
+    brand: "APEKS",
+    category: "Eholotlar",
+    priceUsd: 0,
+    status: "on_order",
+    featured: true,
+    icon: "radar",
+    imageUrl: "/images/bot/eholot_abath6_main.jpg",
+    shortDesc: "Ko'p nurli eholot, ADCP va suv sifati datchiklarini ko'taruvchi 50 kg yukli modulli USV gidrografik kateri.",
+    specs: [
+      "Korpus: 1.28×0.58×0.43 m Karbon + Kevlar, botish 10 sm, max yuk 50 kg, IP67",
+      "Dvigatel & Avtonomlik: 1100W (4000 RPM, max 6 m/s) • 2x 33.6V 25 Ah (7h @ 1.5 m/s; 3h @ 2 m/s)",
+      "Foydali yuk & Eholot: Bir/ko'p nurli eholot (200 kHz, 0.15–200 m), ADCP, suv probasi",
+      "Navigatsiya & Xavfsizlik: Dual GNSS RTK + 200 Hz IMU, mmWave radar (0.1–20 m), AI + 360° kamera"
+    ],
+    meta: {
+      nameRu: "Гидрографический дрон APEKS ABATH-6",
+      categoryRu: "Эхолоты",
+      shortDescRu: "Модульный беспилотный гидрографический катер (нагрузка до 50 кг) для многолучевых эхолотов и ADCP.",
+      specsRu: [
+        "Корпус: 1.28×0.58×0.43 м (карбон+кевлар), осадка 10 см, нагрузка 50 кг, IP67",
+        "Привод и АКБ: 1100 Вт (до 6 м/с) • 2x 33.6В 25 А·ч (7 ч @ 1.5 м/с; 3 ч @ 2 м/с)",
+        "Нагрузка и эхолот: Одно-/многолучевые эхолоты (200 кГц, 0.15–200 м), ADCP, отбор проб",
+        "Навигация и пульт: Dual GNSS RTK + 200 Гц IMU, mmWave радар, AI + 360° камера, AquaSurvey"
+      ],
+      analysisUz: "Yirik suv omborlari va daryolarda bir vaqtning o'zida ko'p nurli eholot, ADCP oqim o'lchagich va suv tahlili datchiklari bilan ishlash uchun yaratilgan professional modulli platforma.",
+      analysisRu: "Профессиональная модульная платформа (до 50 кг нагрузки) для многолучевой батиметрии, ADCP и гидроэкологического мониторинга.",
+      gallery: [
+        "/images/bot/eholot_abath6_main.jpg",
+        "/images/bot/eholot_abath6_2.jpg",
+        "/images/bot/eholot_abath6_3.jpg"
+      ]
     }
   },
 
