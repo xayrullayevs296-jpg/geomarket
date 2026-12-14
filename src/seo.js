@@ -30,6 +30,14 @@ const LANG_NAMES = {
   tr: "Türkçe"
 };
 
+const FAVICON_HEAD_TAGS = [
+  `  <link rel="icon" href="/favicon.ico" />`,
+  `  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />`,
+  `  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />`,
+  `  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />`,
+  `  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />`
+].join("\n");
+
 const HOME_SEO = {
   uz: {
     title: "GEO-MARKET.UZ | GeoMarket — GPS, GNSS RTK, Taxeometr, Nivelir, 3D Skaner va LiDAR Dron | Geodeziya",
@@ -610,7 +618,7 @@ function buildOrgAndWebsiteGraph(lang, settings) {
     name: "GEO-MARKET.UZ",
     alternateName: ["GeoMarket", "Geo-Market", "Geomarket.uz", "Geo-Market.uz", "GEO-MARKET"],
     url: `${SITE_URL}/`,
-    logo: `${SITE_URL}/favicon.svg`,
+    logo: `${SITE_URL}/logo.png`,
     image: `${SITE_URL}/images/bot/gnss_apeks_ap80_banner.jpg`,
     description: HOME_SEO[l].description,
     telephone: s.phone || "+998 94 973-12-29",
@@ -753,7 +761,7 @@ function buildHomeHeadMeta({ lang, products, settings }) {
     `  ${buildVerificationAndAnalytics()}`,
     `  <link rel="canonical" href="${escHtml(canon)}" />`,
     buildHreflangLinks("/"),
-    `  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />`,
+    FAVICON_HEAD_TAGS,
     `  <meta property="og:type" content="website" />`,
     `  <meta property="og:locale" content="${escHtml(OG_LOCALES[l] || "uz_UZ")}" />`,
     `  <meta property="og:title" content="${escHtml(seo.ogTitle)}" />`,
@@ -1027,7 +1035,7 @@ function renderCategoryPage({ slug, lang = "uz", products, settings }) {
   ${buildVerificationAndAnalytics()}
   <link rel="canonical" href="${escHtml(canon)}" />
 ${buildHreflangLinks(subPath)}
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+${FAVICON_HEAD_TAGS}
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="${escHtml(OG_LOCALES[l] || "uz_UZ")}" />
   <meta property="og:title" content="${escHtml(meta.title)}" />
@@ -1183,7 +1191,7 @@ function renderProductPage({ lang = "uz", product, related, settings }) {
   ${buildVerificationAndAnalytics()}
   <link rel="canonical" href="${escHtml(canon)}" />
 ${buildHreflangLinks(subPath)}
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+${FAVICON_HEAD_TAGS}
   <meta property="og:type" content="product" />
   <meta property="og:locale" content="${escHtml(OG_LOCALES[l] || "uz_UZ")}" />
   <meta property="og:title" content="${escHtml(title)}" />
