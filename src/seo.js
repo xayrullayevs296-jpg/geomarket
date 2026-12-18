@@ -943,10 +943,7 @@ function renderSharedHeader({ lang = "uz", subPath = "/" }) {
   return `<header class="site-nav">
     <div class="container nav-inner">
       <a href="${escHtml(homeHref)}" class="brand" aria-label="GEO-MARKET.UZ">
-        <div class="brand-neon-wrap">
-          <span class="brand-neon-aura" aria-hidden="true"></span>
-          <img src="/logo-vector.svg" alt="GEO-MARKET.UZ" class="brand-vector-svg" />
-        </div>
+        <img src="/logo-vector.svg" alt="GEO-MARKET.UZ" class="brand-vector-svg" />
       </a>
       <nav class="nav-links">
         <a href="${escHtml(homeHref)}#catalog">${escHtml(ui.navProducts)}</a>
@@ -1048,7 +1045,7 @@ ${FAVICON_HEAD_TAGS}
   <meta name="twitter:description" content="${escHtml(meta.desc)}" />
   <meta name="twitter:image" content="${escHtml(imgAbs)}" />
   <script type="application/ld+json">${safeJsonLd(jsonLd)}</script>
-  <link rel="stylesheet" href="/styles.css?v=10" />
+  <link rel="stylesheet" href="/styles.css?v=11" />
 </head>
 <body>
   ${renderSharedHeader({ lang: l, subPath })}
@@ -1204,7 +1201,7 @@ ${FAVICON_HEAD_TAGS}
   <meta name="twitter:description" content="${escHtml(desc)}" />
   <meta name="twitter:image" content="${escHtml(imgAbs)}" />
   <script type="application/ld+json">${safeJsonLd(jsonLd)}</script>
-  <link rel="stylesheet" href="/styles.css?v=10" />
+  <link rel="stylesheet" href="/styles.css?v=11" />
   <style>
     .ssr-wrap { padding: 48px 0 64px; }
     .ssr-crumb { font-size: 13px; color: #666; margin-bottom: 24px; display: flex; flex-wrap: wrap; gap: 8px; }
