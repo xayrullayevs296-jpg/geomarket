@@ -175,9 +175,9 @@ const DEFAULT_PRODUCTS = [
     featured: true,
     icon: "gnss",
     imageUrl: "/images/bot/gnss_apeks_ap80_banner.jpg",
-    shortDesc: "120m yashil lazer, ikki kamerali Vision + AR razbivka, 3D modellashtirish va 120° IMU flagman roveri.",
+    shortDesc: "30m yashil lazer, ikki kamerali Vision + AR razbivka, 3D modellashtirish va 120° IMU flagman roveri.",
     specs: [
-      "Yashil lazer: 120 m Class 3.0 (±8 mm + 5 mm/m, 30° qiyalikda)",
+      "Yashil lazer: 30 m Class 3.0 (±8 mm + 5 mm/m, 30° qiyalikda)",
       "Kameralar: Old 2 MP Visual 3D (2–4 sm @ 2–15 m) + Pastki 5 MP AR (8 mm)",
       "Kanallar: 1408 kanal (RTK 8/15 mm, PPP 5/10 sm) + 0.96\" OLED ekran",
       "IMU va Radio: 120° kalibrlashsiz IMU • 2W UHF (450–470 MHz, 8–15 km)",
@@ -186,15 +186,15 @@ const DEFAULT_PRODUCTS = [
     meta: {
       nameRu: "APEKS AP80 Pro (Лазер + AR + Видео)",
       categoryRu: "GNSS оборудование",
-      shortDescRu: "Абсолютный флагман (750 г): зеленый лазер 120 м, 2 камеры для AR-выноса и 3D-моделирования, 120° IMU.",
+      shortDescRu: "Абсолютный флагман (750 г): зеленый лазер 30 м, 2 камеры для AR-выноса и 3D-моделирования, 120° IMU.",
       specsRu: [
-        "Лазерный дальномер: Зеленый Class 3.0 до 120 м (±8 мм + 5 мм/м)",
+        "Лазерный дальномер: Зеленый Class 3.0 до 30 м (±8 мм + 5 мм/м)",
         "Две камеры: Фронтальная 2 МП (2–4 см) + нижняя 5 МП AR-разбивка (8 мм)",
         "Каналы: 1408 каналов (PPP 5/10 см) + цветной OLED экран 0.96\"",
         "IMU и радио: 120° без калибровки • 2 Вт UHF (450–470 МГц, 8–15 км)",
         "Питание и защита: 7000 мА·ч (Ровер 18 ч / База 7 ч / Статика 20 ч), IP67, 750 г"
       ],
-      analysisUz: "Ochiq dalada — RTK, xandaqda — 120m lazer, fasadlarda — 3D fotogrammetriya, razbivkada — AR video: barcha vazifalar bitta 750g asbobda.",
+      analysisUz: "Ochiq dalada — RTK, xandaqda — 30m lazer, fasadlarda — 3D fotogrammetriya, razbivkada — AR video: barcha vazifalar bitta 750g asbobda.",
       analysisRu: "Универсальный инструмент для любых задач — от межевания полей до 3D-моделирования фасадов и видеоразбивки.",
       gallery: [
         "/images/bot/gnss_apeks_ap80_banner.jpg",

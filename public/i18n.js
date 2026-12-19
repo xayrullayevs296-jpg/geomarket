@@ -50,7 +50,7 @@
       newsSub: "APEKS GNSS va zamonaviy geodeziya sohasidagi eng so'nggi yechimlar",
       n1Title: "GPS signali yo'q joylarda 3D skanerlash",
       n1Desc: "Piyoda yurgan holda sekundiga 200 000 nuqta va 3 ta RGB kamera yordamida bino ichki va yer osti 3D modelini oling.",
-      n2Title: "120 metrli yashil lazer va AR razbivka",
+      n2Title: "30 metrli yashil lazer va AR razbivka",
       n2Desc: "Borib bo'lmas xandaqlar va fasadlarni masofadan turib millimetrli aniqlikda o'lchang — hammasi 750 grammli korpusda.",
       n3Title: "AutoCAD DXF/DWG bilan tezkor razbivka",
       n3Desc: "Cheksiz litsenziyali ApekSurv ilovasi va 120° kalibrlashsiz IMU bilan kunlik o'lchov unumdorligini 2 barobar oshiring.",
@@ -125,7 +125,7 @@
       newsSub: "Передовые разработки APEKS GNSS и решения для современной геодезии",
       n1Title: "3D сканирование без сигнала GPS",
       n1Desc: "Создавайте цветное RGB-облако точек внутри зданий, тоннелей и шахт на скорости 200 000 точек/сек.",
-      n2Title: "Зеленый лазер 120 м и AR видеовынос",
+      n2Title: "Зеленый лазер 30 м и AR видеовынос",
       n2Desc: "Снимайте недоступные фасады и котлованы дистанционно с миллиметровой точностью в корпусе весом 750 г.",
       n3Title: "Быстрая разбивка по AutoCAD DXF/DWG",
       n3Desc: "ПО ApekSurv с бессрочной лицензией и IMU 120° ускоряет полевые измерения в 2 раза.",
@@ -200,7 +200,7 @@
       newsSub: "Latest field breakthroughs from APEKS GNSS and modern geospatial engineering",
       n1Title: "3D SLAM Scanning Without GPS",
       n1Desc: "Capture colorized RGB point clouds indoors, underground, and in tunnels at 200,000 points/sec while walking.",
-      n2Title: "120m Green Laser & AR Stakeout",
+      n2Title: "30m Green Laser & AR Stakeout",
       n2Desc: "Measure inaccessible trenches and building facades remotely with millimeter accuracy in an ultra-light 750g body.",
       n3Title: "Direct AutoCAD DXF/DWG Stakeout",
       n3Desc: "Perpetual ApekSurv CAD license paired with calibration-free 120° IMU doubles daily field productivity.",
@@ -275,7 +275,7 @@
       newsSub: "APEKS GNSS ve modern haritacılık teknolojilerindeki en güncel çözümler",
       n1Title: "GPS Sinyali Olmadan 3D Tarama",
       n1Desc: "Bina içi, tünel ve maden galerilerinde yürüyerek saniyede 200.000 nokta ve RGB renkli nokta bulutu oluşturun.",
-      n2Title: "120m Yeşil Lazer ve AR Aplikasyon",
+      n2Title: "30m Yeşil Lazer ve AR Aplikasyon",
       n2Desc: "Erişilemeyen kazı alanlarını ve cepheleri 750g gövdeden milimetrik hassasiyetle uzaktan ölçün.",
       n3Title: "AutoCAD DXF/DWG ile Hızlı Aplikasyon",
       n3Desc: "Süresiz ApekSurv CAD lisansı ve kalibrasyonsuz 120° IMU ile günlük saha verimliliğini ikiye katlayın.",
@@ -350,7 +350,7 @@
       newsSub: "APEKS GNSS 与现代空间测绘领域的最新突破",
       n1Title: "无 GPS 信号环境下的移动三维扫描",
       n1Desc: "在室内、隧道与地下矿井中边走边扫，每秒 20 万点并结合三颗 RGB 相机生成真彩色点云。",
-      n2Title: "120米绿光激光测距与 AR 实景放样",
+      n2Title: "30米绿光激光测距与 AR 实景放样",
       n2Desc: "750g 超轻机身集成长距离绿光激光与双摄视觉放样，轻松应对基坑、立面等难测点位。",
       n3Title: "直读 AutoCAD DXF/DWG 极速放样",
       n3Desc: "ApekSurv 永久授权软件配合免校准 120° 惯导倾斜测量，外业作业效率提升一倍。",
@@ -444,31 +444,31 @@
         kicker: "ALL IN ONE • FLAGMAN",
         title: "APEKS AP80 PRO",
         sub: "Lazer + AR + Vision + 3D hammasi bitta 750 grammli mustahkam korpusda.",
-        specs: ["120m Yashil Lazer", "Ikki Kamera (AR + Vision)", "120° IMU", "1408 Kanal", "IP67"]
+        specs: ["30m Yashil Lazer", "Ikki Kamera (AR + Vision)", "120° IMU", "1408 Kanal", "IP67"]
       },
       ru: {
         kicker: "ALL IN ONE • ФЛАГМАН",
         title: "APEKS AP80 PRO",
-        sub: "Лазер 120 м + AR-вынос + 3D-моделирование в одном корпусе весом 750 г.",
-        specs: ["Лазер 120 м", "2 Камеры (AR + Vision)", "IMU 120°", "1408 Каналов", "IP67"]
+        sub: "Лазер 30 м + AR-вынос + 3D-моделирование в одном корпусе весом 750 г.",
+        specs: ["Лазер 30 м", "2 Камеры (AR + Vision)", "IMU 120°", "1408 Каналов", "IP67"]
       },
       en: {
         kicker: "ALL IN ONE • FLAGSHIP",
         title: "APEKS AP80 PRO",
-        sub: "120m Green Laser + AR Stakeout + Vision Photogrammetry + 3D Modeling in a 750g body.",
-        specs: ["120m Green Laser", "Dual Cameras (AR + Vision)", "120° Tilt IMU", "1408 Channels", "IP67"]
+        sub: "30m Green Laser + AR Stakeout + Vision Photogrammetry + 3D Modeling in a 750g body.",
+        specs: ["30m Green Laser", "Dual Cameras (AR + Vision)", "120° Tilt IMU", "1408 Channels", "IP67"]
       },
       tr: {
         kicker: "HEPSİ BİR ARADA • AMİRAL GEMİSİ",
         title: "APEKS AP80 PRO",
-        sub: "120m Yeşil Lazer + AR Aplikasyon + Vision 3D Modelleme tek 750g gövdede.",
-        specs: ["120m Yeşil Lazer", "Çift Kamera (AR + Vision)", "120° Eğim IMU", "1408 Kanal", "IP67"]
+        sub: "30m Yeşil Lazer + AR Aplikasyon + Vision 3D Modelleme tek 750g gövdede.",
+        specs: ["30m Yeşil Lazer", "Çift Kamera (AR + Vision)", "120° Eğim IMU", "1408 Kanal", "IP67"]
       },
       zh: {
         kicker: "全能旗舰 • 激光 + 实景 + 视觉",
         title: "APEKS AP80 PRO",
-        sub: "集 120 米绿光激光、AR 实景放样、视觉测量与三维建模于 750g 轻巧机身。",
-        specs: ["120米绿光激光", "双摄 (AR + 视觉)", "120° 惯导", "1408 通道", "IP67 防护"]
+        sub: "集 30 米绿光激光、AR 实景放样、视觉测量与三维建模于 750g 轻巧机身。",
+        specs: ["30米绿光激光", "双摄 (AR + 视觉)", "120° 惯导", "1408 通道", "IP67 防护"]
       }
     },
     {
@@ -775,33 +775,33 @@
     gnss_ap80_pro: {
       en: {
         name: "APEKS AP80 Pro (Laser + AR + Vision)",
-        shortDesc: "All-in-one flagship rover combining 120m green laser, dual AR/Vision cameras, 3D modeling & 120° IMU.",
+        shortDesc: "All-in-one flagship rover combining 30m green laser, dual AR/Vision cameras, 3D modeling & 120° IMU.",
         specs: [
-          "Green Laser: 120 m range (±8 mm + 5 mm/m)",
+          "Green Laser: 30 m range (±8 mm + 5 mm/m)",
           "Cameras: Front Vision 3D camera (2–4 cm) + Bottom AR stakeout (8 mm)",
           "Channels: 1408 channels + 0.96\" color OLED screen",
           "IMU: 120° calibration-free tilt compensation",
           "Weight & Protection: 750 g, IP67, 7,000 mAh battery"
         ],
-        analysis: "Handles open fields via RTK, deep trenches via 120m laser, facades via 3D photogrammetry, and stakeout via AR."
+        analysis: "Handles open fields via RTK, deep trenches via 30m laser, facades via 3D photogrammetry, and stakeout via AR."
       },
       tr: {
         name: "APEKS AP80 Pro (Lazer + AR + Vision)",
-        shortDesc: "120m yeşil lazer, çift Vision/AR kamera, 3D modelleme ve 120° IMU özellikli amiral gemisi rover.",
+        shortDesc: "30m yeşil lazer, çift Vision/AR kamera, 3D modelleme ve 120° IMU özellikli amiral gemisi rover.",
         specs: [
-          "Yeşil Lazer: 120 m menzil (±8 mm + 5 mm/m)",
+          "Yeşil Lazer: 30 m menzil (±8 mm + 5 mm/m)",
           "Kameralar: Ön Vision 3D kamera (2–4 cm) + Alt AR aplikasyon (8 mm)",
           "Kanallar: 1408 kanal + 0.96\" renkli OLED ekran",
           "IMU: 120° kalibrasyonsuz eğim ölçümü",
           "Ağırlık ve Koruma: 750 g, IP67, 7.000 mAh batarya"
         ],
-        analysis: "Açık arazide RTK, hendekte 120m lazer, cephede 3D fotogrametri ve aplikasyonda AR video tek 750g cihazda birleşir."
+        analysis: "Açık arazide RTK, hendekte 30m lazer, cephede 3D fotogrametri ve aplikasyonda AR video tek 750g cihazda birleşir."
       },
       zh: {
         name: "APEKS AP80 Pro（激光 + AR + 视觉三维旗舰 RTK）",
-        shortDesc: "集 120 米绿光激光测距、前后双视觉/AR 相机、三维实景建模与 120° 惯导于一体的全能旗舰机型。",
+        shortDesc: "集 30 米绿光激光测距、前后双视觉/AR 相机、三维实景建模与 120° 惯导于一体的全能旗舰机型。",
         specs: [
-          "绿光激光模块：120 米测程（±8 mm + 5 mm/m）",
+          "绿光激光模块：30 米测程（±8 mm + 5 mm/m）",
           "双摄系统：前置视觉 3D 测量相机（2–4 cm）+ 下置 AR 放样相机（8 mm）",
           "信号跟踪：1408 通道，配 0.96\" 彩色 OLED 屏",
           "惯导倾斜：120° 免校准惯导测量",

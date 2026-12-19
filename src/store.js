@@ -44,8 +44,8 @@ function writeJsonDb(data) {
   fs.renameSync(tmp, DB_FILE);
 }
 
-async function upsertCatalogProductsPg() {
-  for (const p of DEFAULT_PRODUCTS) {
+async function upsertCatalogProductsPg(products = DEFAULT_PRODUCTS) {
+  for (const p of products) {
     await pool.query(
       `INSERT INTO gm_products
        (id, name, brand, category, price_usd, status, featured, icon, image_url, short_desc, specs, meta)
@@ -175,6 +175,18 @@ async function initPostgres() {
     );
   }
 
+  const { rows: ap80Rows } = await pool.query(
+    "SELECT value FROM gm_settings WHERE key = 'bot_catalog_v3_ap80_laser30'"
+  );
+  if (ap80Rows.length === 0) {
+    const ap80 = DEFAULT_PRODUCTS.find((p) => p.id === "gnss_ap80_pro");
+    if (ap80) await upsertCatalogProductsPg([ap80]);
+    await pool.query(
+      "INSERT INTO gm_settings (key, value) VALUES ('bot_catalog_v3_ap80_laser30', $1::jsonb) ON CONFLICT (key) DO UPDATE SET value = $1::jsonb",
+      [JSON.stringify({ syncedAt: new Date().toISOString(), productId: "gnss_ap80_pro" })]
+    );
+  }
+
   await pool.query(
     "UPDATE gm_products SET image_url = '/images/bot/apeks_apl32.jpg', meta = jsonb_set(meta, '{gallery}', '[\"/images/bot/apeks_apl32.jpg\"]'::jsonb) WHERE id = 'niv_apl32' AND image_url = '/images/level.jpg'"
   );
@@ -225,6 +237,7 @@ function initJson() {
       ],
       botCatalogSynced: true,
       botCatalogPdfV2Synced: true,
+      botCatalogV3Ap80Laser30: true,
       settings: { ...DEFAULT_SETTINGS },
       products: DEFAULT_PRODUCTS.map((p) => ({ ...p, createdAt: new Date().toISOString() })),
       leads: DEFAULT_LEADS.map((l) => ({ ...l }))
@@ -256,6 +269,26 @@ function initJson() {
       }
       db.products = Array.from(byId.values());
       db.botCatalogPdfV2Synced = true;
+      changed = true;
+    }
+    if (!db.botCatalogV3Ap80Laser30) {
+      const seedAp80 = DEFAULT_PRODUCTS.find((p) => p.id === "gnss_ap80_pro");
+      if (seedAp80) {
+        const list = db.products || [];
+        const idx = list.findIndex((p) => p.id === "gnss_ap80_pro");
+        const existing = idx >= 0 ? list[idx] : null;
+        const merged = {
+          ...seedAp80,
+          priceUsd: existing ? existing.priceUsd : seedAp80.priceUsd,
+          status: existing ? existing.status : seedAp80.status,
+          featured: existing ? existing.featured : seedAp80.featured,
+          createdAt: existing?.createdAt || new Date().toISOString()
+        };
+        if (idx >= 0) list[idx] = merged;
+        else list.push(merged);
+        db.products = list;
+      }
+      db.botCatalogV3Ap80Laser30 = true;
       changed = true;
     }
     if (db.settings && db.settings.email === "info@geo-market.uz") {
